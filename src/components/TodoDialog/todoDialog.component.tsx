@@ -8,6 +8,7 @@ const TodoDialog = () => {
   return (
     <>
       <button
+        // @ts-ignore
         command="show-modal"
         commandfor="info-dialog"
         className="cursor-pointer"
@@ -42,6 +43,7 @@ const TodoDialog = () => {
 
         <aside className="flex">
           <button
+            // @ts-ignore
             commandfor="info-dialog"
             command="close"
             className="bg-white text-background px-2 py-1 ml-auto"

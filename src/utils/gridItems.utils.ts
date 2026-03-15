@@ -54,6 +54,4 @@ export const getGridItemPositions = (
     width,
     height,
   };
-
-  return null;
 };
