@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import TodoDialog from "../TodoDialog/todoDialog.component";
 
 const Header = () => {
   return (
@@ -12,6 +13,8 @@ const Header = () => {
               <span className="text-white text-xl font-bold">
                 Bento box grid UX
               </span>
+              <span className="text-white scale-y-150">|</span>
+              <TodoDialog />
             </div>
 
             <div className="flex items-center gap-3">
