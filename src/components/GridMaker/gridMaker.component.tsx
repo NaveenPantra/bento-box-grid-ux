@@ -12,7 +12,7 @@ const GridMakerEx1: React.FC<GridMakerEx1Props> = () => {
   return (
     <GridConfigContextProvider>
       <GridItemsContextprovider>
-        <main className="p-5 gap-5 w-[100dvw] h-[100dvh] grid grid-cols-[350px_1fr] grid-rows-[min-content_1fr]">
+        <main className="p-5 gap-5 w-full h-full grid grid-cols-[350px_1fr] grid-rows-[min-content_1fr]">
           <div className="col-span-2">
             <GridConfigForm />
           </div>
