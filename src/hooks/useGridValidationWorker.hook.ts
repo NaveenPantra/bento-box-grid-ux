@@ -1,9 +1,6 @@
 "use clieent";
 import React from "react";
 
-import { useDebouncedValue } from "@bento-box/hooks/useDebouncedValue";
-import { useGridItemsContext } from "@bento-box/contexts/gridItems.context";
-import { useGridConfigContext } from "@bento-box/contexts/gridConfig.context";
 import {
   GridValidationWorkerResult,
   GridValidationWorkerAction,
@@ -11,6 +8,8 @@ import {
 } from "@bento-box/types/gridValidationWorker.types";
 import { initialGridValidationContext } from "@bento-box/constants/gridValidationWorker.constants";
 import { QueryableWorker } from "@bento-box/utils/workers";
+import { useDebouncedGridConfigContext } from "./useDebouncedGridConfigContext.hook";
+import { useDebouncedGridItemsContext } from "./useDebouncedGridItemsContext.hook";
 
 export const useGridValidationWorker = () => {
   const [worker, setWorker] = React.useState<QueryableWorker<
@@ -19,13 +18,11 @@ export const useGridValidationWorker = () => {
   > | null>(null);
   const [validationResult, setValidationResult] =
     React.useState<GridValidationWorkerResult>(initialGridValidationContext);
-  const { gridConfig } = useGridConfigContext();
-  const {
-    gridItemsState: { gridItems },
-  } = useGridItemsContext();
 
-  const debouncedGridConfig = useDebouncedValue(gridConfig, 500);
-  const debouncedGridItemsState = useDebouncedValue(gridItems, 500);
+  const { gridConfig: debouncedGridConfig } = useDebouncedGridConfigContext();
+  const {
+    gridItemsState: { gridItems: debouncedGridItemsState },
+  } = useDebouncedGridItemsContext();
 
   React.useEffect(() => {
     const worker = new QueryableWorker<

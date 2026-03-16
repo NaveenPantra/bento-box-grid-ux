@@ -20,5 +20,5 @@ export const GridValidationProvider: React.FC<{
   );
 };
 
-export const useGridValidation = (): GridValidationContextType =>
+export const useGridValidationContext = (): GridValidationContextType =>
   React.useContext(GridValidationContext);

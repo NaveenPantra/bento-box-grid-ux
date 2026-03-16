@@ -2,25 +2,21 @@
 
 import React from "react";
 
-import { useDebouncedValue } from "@bento-box/hooks/useDebouncedValue";
-import { useGridConfigContext } from "@bento-box/contexts/gridConfig.context";
-import { useGridItemsContext } from "@bento-box/contexts/gridItems.context";
 import { getGridItemPositions } from "@bento-box/utils/gridItems.utils";
 import { GridItemFieldNames } from "@bento-box/reducer/gridItems.reducer";
-import { useGridValidation } from "@bento-box/contexts/gridValidation.context";
+import { useDebouncedGridStateContexts } from "@bento-box/hooks/useDebouncedGridStateContexts.hook";
 
 export type GridRendererProps = {
   children?: React.ReactNode;
 };
 const GridRenderer: React.FC<GridRendererProps> = () => {
-  const { gridConfig: gridState } = useGridConfigContext();
   const {
-    gridItemsState: { gridItems: gridItemsState },
-  } = useGridItemsContext();
-
-  const gridConfig = useDebouncedValue(gridState, 500);
-  const gridItems = useDebouncedValue(gridItemsState, 500);
-  const gridValidationResult = useGridValidation();
+    gridConfig: { gridConfig },
+    gridItems: {
+      gridItemsState: { gridItems },
+    },
+    gridValidationResult,
+  } = useDebouncedGridStateContexts(500);
 
   return (
     // find out why only grid => mdn

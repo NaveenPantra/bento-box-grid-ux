@@ -29,17 +29,10 @@ export enum GridItemErrorType {
   OutOfBounds = "OUT_OF_BOUNDS",
 }
 
-export type GridItemError = {
-  type: GridItemErrorType;
-  itemIds: string[];
-  metadata: any;
-};
-
 // contemplating b/w list of id and map to grid item
 // for better render pref but this will do for now - POC
 export type GridItemsReducerState = {
   gridItems: GridItem[];
-  errors: [];
 };
 
 export enum GridItemActionTypesEnum {
@@ -79,7 +72,7 @@ export const initialGridItemsReducerState: GridItemsReducerState = {
   gridItems: [
     {
       id: "60ffb97b-0152-46a1-8b89-067ffdbc7589",
-      name: "Ths is item 1",
+      name: "Match / Highlights PIP",
       row: 0,
       minRow: 0,
       maxRow: null,
@@ -88,11 +81,11 @@ export const initialGridItemsReducerState: GridItemsReducerState = {
       maxCol: null,
       rowSpan: 6,
       colSpan: 6,
-      color: "#a2d515",
+      color: "#bbff00",
     },
     {
       id: "3d9863de-d40a-45e9-acac-054fab05a646",
-      name: "Item 1",
+      name: "Goal Matrix",
       row: 6,
       minRow: 0,
       maxRow: null,
@@ -101,11 +94,11 @@ export const initialGridItemsReducerState: GridItemsReducerState = {
       maxCol: null,
       rowSpan: 3,
       colSpan: 4,
-      color: "#1d1494",
+      color: "#1100ff",
     },
     {
       id: "293ec7e3-9090-4113-90f3-edab10f0a9e1",
-      name: "Item 2",
+      name: "Standing",
       row: 6,
       minRow: 0,
       maxRow: null,
@@ -114,11 +107,11 @@ export const initialGridItemsReducerState: GridItemsReducerState = {
       maxCol: null,
       rowSpan: 3,
       colSpan: 2,
-      color: "#0feb63",
+      color: "#00ff62",
     },
     {
       id: "d67a8ceb-404f-4b48-81f0-d596736f26a8",
-      name: "Item 3",
+      name: "Table / Stats / Possesion",
       row: 0,
       minRow: 0,
       maxRow: null,
@@ -127,11 +120,11 @@ export const initialGridItemsReducerState: GridItemsReducerState = {
       maxCol: null,
       rowSpan: 10,
       colSpan: 7,
-      color: "#9438f0",
+      color: "#8000ff",
     },
     {
       id: "5cecf996-5c6b-4874-b97b-7b623cb4d42d",
-      name: "Item 4",
+      name: "Recent matches score chips",
       row: 10,
       minRow: 0,
       maxRow: null,
@@ -140,11 +133,11 @@ export const initialGridItemsReducerState: GridItemsReducerState = {
       maxCol: null,
       rowSpan: 5,
       colSpan: 5,
-      color: "rgba(255, 255, 255, 100)",
+      color: "#00ccff",
     },
     {
       id: "326e997d-33b0-4cbc-ac0e-56b261a2d955",
-      name: "Item 5",
+      name: "Betting Odds",
       row: 11,
       minRow: 0,
       maxRow: null,
@@ -153,10 +146,9 @@ export const initialGridItemsReducerState: GridItemsReducerState = {
       maxCol: null,
       rowSpan: 4,
       colSpan: 3,
-      color: "#df7016",
+      color: "#ff7300",
     },
   ],
-  errors: [],
 };
 
 const gridItemsReducer = (

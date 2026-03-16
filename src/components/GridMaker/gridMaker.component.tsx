@@ -5,32 +5,34 @@ import dynamic from "next/dynamic";
 import { GridItemsContextprovider } from "@bento-box/contexts/gridItems.context";
 import { GridConfigContextProvider } from "@bento-box/contexts/gridConfig.context";
 import { GridValidationProvider } from "@bento-box/contexts/gridValidation.context";
-// import GridItems from "@bento-box/components/GridItems/gridItems.component";
-// import GridRenderer from "@bento-box/components/GridRenderer/gridRenderer.component";
-// import GridConfigForm from "@bento-box/components/GridConfigForm/gridConfigForm.component";
+import GridItems from "@bento-box/components/GridItems/gridItems.component";
+import GridRenderer from "@bento-box/components/GridRenderer/gridRenderer.component";
+import GridConfigForm from "@bento-box/components/GridConfigForm/gridConfigForm.component";
 
-const GridConfigForm = dynamic(
-  () => import("@bento-box/components/GridConfigForm/gridConfigForm.component"),
-  {
-    ssr: false,
-  },
-);
+// const GridConfigForm = dynamic(
+//   () => import("@bento-box/components/GridConfigForm/gridConfigForm.component"),
+//   {
+//     ssr: false,
+//   },
+// );
 
-const GridItems = dynamic(
-  () => import("@bento-box/components/GridItems/gridItems.component"),
-  {
-    ssr: false,
-  },
-);
+// const GridItems = dynamic(
+//   () => import("@bento-box/components/GridItems/gridItems.component"),
+//   {
+//     ssr: false,
+//   },
+// );
 
-const GridRenderer = dynamic(
-  () => import("@bento-box/components/GridRenderer/gridRenderer.component"),
-  {
-    ssr: false,
-  },
-);
+// const GridRenderer = dynamic(
+//   () => import("@bento-box/components/GridRenderer/gridRenderer.component"),
+//   {
+//     ssr: false,
+//   },
+// );
 
-export type GridMakerEx1Props = {};
+export type GridMakerEx1Props = {
+  children?: React.ReactNode;
+};
 const GridMakerEx1: React.FC<GridMakerEx1Props> = () => {
   return (
     <GridConfigContextProvider>

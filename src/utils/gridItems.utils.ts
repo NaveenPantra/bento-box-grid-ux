@@ -55,3 +55,15 @@ export const getGridItemPositions = (
     height,
   };
 };
+
+export const isGridItemOutOfBounds = (
+  gridItem: GridItem,
+  gridConfig: GridConfig,
+): boolean => {
+  return (
+    gridItem.row < 0 ||
+    gridItem.col < 0 ||
+    gridItem.row + gridItem.rowSpan > gridConfig.rows ||
+    gridItem.col + gridItem.colSpan > gridConfig.cols
+  );
+};

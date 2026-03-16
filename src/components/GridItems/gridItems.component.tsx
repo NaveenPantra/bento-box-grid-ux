@@ -2,11 +2,16 @@
 import React from "react";
 
 import {
+  isGridItemOutOfBounds,
+  getDefaultGridItemState,
+} from "@bento-box/utils/gridItems.utils";
+import {
   GridItemFieldNames,
   GridItemActionTypesEnum,
 } from "@bento-box/reducer/gridItems.reducer";
-import { getDefaultGridItemState } from "@bento-box/utils/gridItems.utils";
 import { useGridItemsContext } from "@bento-box/contexts/gridItems.context";
+import { useDebouncedGridConfigContext } from "@bento-box/hooks/useDebouncedGridConfigContext.hook";
+import { useDebouncedGridValidationContext } from "@bento-box/hooks/useDebouncedGridValidationContext.hook";
 
 export type GridItemsProps = {
   children?: React.ReactNode;
@@ -16,6 +21,9 @@ const GridItems: React.FC<GridItemsProps> = ({}) => {
     gridItemsState: { gridItems },
     gridItemsActionDispatcher,
   } = useGridItemsContext();
+
+  const gridValidationResult = useDebouncedGridValidationContext();
+  const { gridConfig } = useDebouncedGridConfigContext();
 
   const handleOnAddGridItem = React.useCallback(() => {
     const newGridItem = getDefaultGridItemState(`Item ${gridItems.length}`);
@@ -48,7 +56,8 @@ const GridItems: React.FC<GridItemsProps> = ({}) => {
           id,
           data: {
             [name]:
-              name === GridItemFieldNames.Name
+              name === GridItemFieldNames.Name ||
+              name === GridItemFieldNames.Color
                 ? value
                 : Math.abs(Number(value)) || 0,
           },
@@ -79,6 +88,14 @@ const GridItems: React.FC<GridItemsProps> = ({}) => {
       </legend>
       <ul className="flex flex-col gap-4">
         {gridItems.map((gridItem) => {
+          const hasConflictingError =
+            gridValidationResult.conflictingCellIds.has(gridItem.id);
+
+          const hasOutOfBoundsError = isGridItemOutOfBounds(
+            gridItem,
+            gridConfig,
+          );
+          const hasErrors = hasConflictingError || hasOutOfBoundsError;
           return (
             <li
               data-grid-item
@@ -193,6 +210,19 @@ const GridItems: React.FC<GridItemsProps> = ({}) => {
                   className="outline-0 text-inherit w-full"
                 />
               </fieldset>
+
+              {hasErrors && (
+                <ul className="col-span-full list-disc ml-4 mt-3 text-red-300">
+                  {hasConflictingError && (
+                    <li>
+                      This grid item is conflicting with another grid items.
+                    </li>
+                  )}
+                  {hasOutOfBoundsError && (
+                    <li>This grid item is out of bounds.</li>
+                  )}
+                </ul>
+              )}
 
               <button
                 className="hidden group-hover:block group-focus-within:block group-focus:block absolute right-0 top-0 text-background bg-white px-1 -translate-y-1/2 -translate-x-1.5 text-xs cursor-pointer"
