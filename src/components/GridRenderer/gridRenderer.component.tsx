@@ -7,8 +7,11 @@ import { useGridConfigContext } from "@bento-box/contexts/gridConfig.context";
 import { useGridItemsContext } from "@bento-box/contexts/gridItems.context";
 import { getGridItemPositions } from "@bento-box/utils/gridItems.utils";
 import { GridItemFieldNames } from "@bento-box/reducer/gridItems.reducer";
+import { useGridValidation } from "@bento-box/contexts/gridValidation.context";
 
-export type GridRendererProps = {};
+export type GridRendererProps = {
+  children?: React.ReactNode;
+};
 const GridRenderer: React.FC<GridRendererProps> = () => {
   const { gridConfig: gridState } = useGridConfigContext();
   const {
@@ -17,6 +20,7 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
 
   const gridConfig = useDebouncedValue(gridState, 500);
   const gridItems = useDebouncedValue(gridItemsState, 500);
+  const gridValidationResult = useGridValidation();
 
   // not ideal but will do for now - POC
   const rowsAndCols = React.useMemo(() => {
@@ -41,6 +45,14 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
           return (
             <div key={rowIndex} className="flex w-max">
               {row.map((col, colIndex) => {
+                const hasError =
+                  gridValidationResult.adjMatrix?.[rowIndex]?.[colIndex]?.items
+                    ?.length <= 1;
+
+                const inRegion =
+                  gridValidationResult.adjMatrix?.[rowIndex]?.[colIndex]?.items
+                    ?.length >= 1;
+
                 return (
                   <div
                     key={col.id}
@@ -53,9 +65,11 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
                         rowIndex === rowsAndCols.length - 1
                           ? 0
                           : gridConfig.rowGap,
-                      boxSizing: "border-box",
+                      backgroundColor: hasError ? "transparent" : "red",
+                      animation: hasError ? "none" : "var(--animate-pulse)",
+                      borderColor: inRegion ? "transparent" : "white",
                     }}
-                    className="border border-white rounded-none flex items-center justify-center"
+                    className="border border-white rounded-none flex items-center justify-center box-border"
                   >
                     <span className="truncate">
                       {rowIndex} - {colIndex}
@@ -66,20 +80,23 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
             </div>
           );
         })}
-        {/*<div className="w-[50px] h-[100px] border border-red-100 bg-red-50 absolute"></div>*/}
 
         {gridItems.map((gridItem) => {
           const gridItemPositions = getGridItemPositions(gridItem, gridConfig);
+          const hasError = gridValidationResult.conflictingCellIds.has(
+            gridItem.id,
+          );
           return (
             <div
               key={`renderedItem-${gridItem.id}`}
-              className="absolute bg-white opacity-30"
+              className="absolute bg-white box-border"
               style={{
                 width: gridItemPositions.width,
                 height: gridItemPositions.height,
                 left: gridItemPositions.left,
                 top: gridItemPositions.top,
                 backgroundColor: gridItem[GridItemFieldNames.Color],
+                opacity: hasError ? 0.3 : 0.5,
               }}
             ></div>
           );

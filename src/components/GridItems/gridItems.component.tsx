@@ -1,50 +1,16 @@
 "use client";
 import React from "react";
 
-import { useGridItemsContext } from "@bento-box/contexts/gridItems.context";
 import {
-  GridItem,
-  GridItemActionTypesEnum,
   GridItemFieldNames,
+  GridItemActionTypesEnum,
 } from "@bento-box/reducer/gridItems.reducer";
 import { getDefaultGridItemState } from "@bento-box/utils/gridItems.utils";
+import { useGridItemsContext } from "@bento-box/contexts/gridItems.context";
 
-const gridItemForm: ({
-  label: string;
-  name: keyof GridItem;
-} & React.InputHTMLAttributes<HTMLInputElement>)[] = [
-  {
-    name: "name",
-    label: "Name",
-    type: "text",
-  },
-  {
-    name: "row",
-    label: "Row",
-    type: "number",
-    min: 0,
-  },
-  {
-    name: "col",
-    label: "Column",
-    type: "number",
-    min: 0,
-  },
-  {
-    name: "rowSpan",
-    label: "Row Span",
-    type: "number",
-    min: 1,
-  },
-  {
-    name: "colSpan",
-    label: "Column Span",
-    type: "number",
-    min: 1,
-  },
-];
-
-export type GridItemsProps = {};
+export type GridItemsProps = {
+  children?: React.ReactNode;
+};
 const GridItems: React.FC<GridItemsProps> = ({}) => {
   const {
     gridItemsState: { gridItems },
@@ -81,7 +47,10 @@ const GridItems: React.FC<GridItemsProps> = ({}) => {
         payload: {
           id,
           data: {
-            [name]: value,
+            [name]:
+              name === GridItemFieldNames.Name
+                ? value
+                : Math.abs(Number(value)) || 0,
           },
         },
       });

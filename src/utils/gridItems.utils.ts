@@ -1,5 +1,5 @@
 import { GridItem } from "@bento-box/reducer/gridItems.reducer";
-import { GridConfigState } from "@bento-box/reducer/gridConfig.reducer";
+import { GridConfig } from "@bento-box/reducer/gridConfig.reducer";
 
 export const getDefaultGridItemState = (
   name: string,
@@ -24,7 +24,7 @@ export const getDefaultGridItemState = (
 // Handle error? No, this will do for now.
 export const getGridItemPositions = (
   gridItem: GridItem,
-  gridConfig: GridConfigState,
+  gridConfig: GridConfig,
 ): { top: number; left: number; width: number; height: number } => {
   const row = Math.abs(Number(gridItem.row)) || 0;
   const rowSpan = Math.abs(Number(gridItem.rowSpan)) || 1;

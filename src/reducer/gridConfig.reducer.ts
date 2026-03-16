@@ -1,6 +1,6 @@
 import React from "react";
 
-export type GridConfigState = {
+export type GridConfig = {
   rows: number;
   cols: number;
   rowGap: number;
@@ -16,12 +16,12 @@ export enum GridConfigActionsEnum {
 export type SetGridConfigAction = {
   type: GridConfigActionsEnum.Set;
   payload: {
-    fieldName: keyof GridConfigState;
+    fieldName: keyof GridConfig;
     value: number;
   };
 };
 
-export const initialGridConfigState: GridConfigState = {
+export const initialGridConfigState: GridConfig = {
   rows: 15,
   cols: 15,
   rowGap: 10,
@@ -30,10 +30,7 @@ export const initialGridConfigState: GridConfigState = {
   cellWidth: 72,
 };
 
-const gridConfigReducer = (
-  state: GridConfigState,
-  action: SetGridConfigAction,
-) => {
+const gridConfigReducer = (state: GridConfig, action: SetGridConfigAction) => {
   switch (action.type) {
     case GridConfigActionsEnum.Set:
       return {

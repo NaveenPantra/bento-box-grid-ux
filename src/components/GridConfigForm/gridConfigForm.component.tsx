@@ -2,14 +2,14 @@
 
 import React from "react";
 import {
-  GridConfigState,
+  GridConfig,
   GridConfigActionsEnum,
 } from "@bento-box/reducer/gridConfig.reducer";
 import { useGridConfigContext } from "@bento-box/contexts/gridConfig.context";
 
 const gridFormFieldsList: ({
   label: string;
-  name: keyof GridConfigState;
+  name: keyof GridConfig;
 } & React.InputHTMLAttributes<HTMLInputElement>)[] = [
   {
     id: crypto.randomUUID(),
@@ -55,16 +55,18 @@ const gridFormFieldsList: ({
   },
 ];
 
-export type GridConfigFormProps = {};
+export type GridConfigFormProps = {
+  children?: React.ReactNode;
+};
 const GridConfigForm: React.FC<GridConfigFormProps> = () => {
   const { gridConfig, gridConfigActionDispatcher } = useGridConfigContext();
 
   const handleOnGridConfigChange = React.useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
-      const fieldName = event.target.name as keyof GridConfigState;
+      const fieldName = event.target.name as keyof GridConfig;
       const value =
         Number(event.target.value) ||
-        (0 as unknown as GridConfigState[keyof GridConfigState]);
+        (0 as unknown as GridConfig[keyof GridConfig]);
       gridConfigActionDispatcher({
         type: GridConfigActionsEnum.Set,
         payload: { fieldName, value },
