@@ -83,7 +83,7 @@ const GridItems: React.FC<GridItemsProps> = ({}) => {
 
   return (
     <fieldset className="flex flex-col gap-4 relative p-5 flex-1 border border-gray-50 h-full w-full overflow-scroll">
-      <legend className="px-1 bg-white text-background font-semibold">
+      <legend className="px-1 bg-white text-background font-semibold w-max">
         Grid Items
       </legend>
       <ul className="flex flex-col gap-4">
