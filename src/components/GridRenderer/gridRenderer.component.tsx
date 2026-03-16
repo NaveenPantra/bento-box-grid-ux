@@ -22,17 +22,6 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
   const gridItems = useDebouncedValue(gridItemsState, 500);
   const gridValidationResult = useGridValidation();
 
-  // not ideal but will do for now - POC
-  const rowsAndCols = React.useMemo(() => {
-    const rows = gridConfig.rows;
-    const cols = gridConfig.cols;
-    return Array.from({ length: rows }).map(() => {
-      return Array.from({ length: cols }).map(() => ({
-        id: crypto.randomUUID(),
-      }));
-    });
-  }, [gridConfig]);
-
   return (
     // find out why only grid => mdn
     <fieldset className="grid p-5 flex-1 border border-gray-50 h-full w-full overflow-scroll">
@@ -41,7 +30,7 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
       </legend>
 
       <section className="overflow-scroll relative">
-        {rowsAndCols.map((row, rowIndex) => {
+        {gridValidationResult.adjMatrix.map((row, rowIndex) => {
           return (
             <div key={rowIndex} className="flex w-max">
               {row.map((col, colIndex) => {
@@ -62,7 +51,7 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
                       marginRight:
                         colIndex === row.length - 1 ? 0 : gridConfig.colGap,
                       marginBottom:
-                        rowIndex === rowsAndCols.length - 1
+                        rowIndex === gridValidationResult.adjMatrix.length - 1
                           ? 0
                           : gridConfig.rowGap,
                       backgroundColor: hasError ? "transparent" : "red",
