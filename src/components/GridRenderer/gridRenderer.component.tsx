@@ -2,8 +2,9 @@
 
 import React from "react";
 
-import { getGridItemPositions } from "@bento-box/utils/gridItems.utils";
-import { GridItemFieldNames } from "@bento-box/reducer/gridItems.reducer";
+import "./gridRenderer.styles.css";
+
+import GridItemBox from "@bento-box/components/GridRenderer/GridItem/gridItemBox.component";
 import { useDebouncedGridStateContexts } from "@bento-box/hooks/useDebouncedGridStateContexts.hook";
 
 export type GridRendererProps = {
@@ -25,7 +26,7 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
         Grid
       </legend>
 
-      <section className="overflow-scroll relative">
+      <section className="grid-renderer-container overflow-scroll relative">
         {gridValidationResult.adjMatrix.map((row, rowIndex) => {
           return (
             <div key={rowIndex} className="flex w-max">
@@ -67,23 +68,16 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
         })}
 
         {gridItems.map((gridItem) => {
-          const gridItemPositions = getGridItemPositions(gridItem, gridConfig);
           const hasError = gridValidationResult.conflictingCellIds.has(
             gridItem.id,
           );
           return (
-            <div
+            <GridItemBox
               key={`renderedItem-${gridItem.id}`}
-              className="absolute bg-white box-border"
-              style={{
-                width: gridItemPositions.width,
-                height: gridItemPositions.height,
-                left: gridItemPositions.left,
-                top: gridItemPositions.top,
-                backgroundColor: gridItem[GridItemFieldNames.Color],
-                opacity: hasError ? 0.3 : 0.5,
-              }}
-            ></div>
+              gridItem={gridItem}
+              gridConfig={gridConfig}
+              hasError={hasError}
+            />
           );
         })}
       </section>

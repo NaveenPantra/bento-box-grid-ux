@@ -1,0 +1,9 @@
+.grid-renderer-container:has(.grid-item-box[data-grid-item-mutation="true"])
+    .grid-item-box[data-grid-item-mutation="true"] {
+    opacity: 1;
+}
+
+.grid-renderer-container:has(.grid-item-box[data-grid-item-mutation="true"])
+    .grid-item-box:not([data-grid-item-mutation="true"]) {
+    opacity: 0.1;
+}

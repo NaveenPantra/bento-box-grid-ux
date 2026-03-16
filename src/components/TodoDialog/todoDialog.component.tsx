@@ -38,6 +38,8 @@ const TodoDialog = () => {
               Detect conflicting regions<em>(islands)</em> on 2D grid and
               highlight them{" "}
             </li>
+            <li>Reize grid item with in 2D grid.</li>
+            <li>Drag & Drop grid item with in 2D grid.</li>
           </ol>
         </article>
 

@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { GridItemsContextprovider } from "@bento-box/contexts/gridItems.context";
 import { GridConfigContextProvider } from "@bento-box/contexts/gridConfig.context";
 import { GridValidationProvider } from "@bento-box/contexts/gridValidation.context";
-import GridItems from "@bento-box/components/GridItems/gridItems.component";
+import GridItems from "@bento-box/components/GridItemsForm/gridItemsForm.component";
 import GridRenderer from "@bento-box/components/GridRenderer/gridRenderer.component";
 import GridConfigForm from "@bento-box/components/GridConfigForm/gridConfigForm.component";
 

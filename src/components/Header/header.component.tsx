@@ -11,7 +11,7 @@ const Header = () => {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
               <span className="text-white text-xl font-bold">
-                Bento box grid UX
+                Grid Designer
               </span>
               <span className="text-white scale-y-150">|</span>
               <TodoDialog />
