@@ -1,4 +1,4 @@
-import { useDebouncedValue } from "@bento-box/hooks/useDebouncedValue";
+import { useDebouncedValue } from "@bento-box/hooks/useDebouncedValue.hook";
 import { useGridValidationContext } from "@bento-box/contexts/gridValidation.context";
 
 export const useDebouncedGridValidationContext = (delay = 300) => {

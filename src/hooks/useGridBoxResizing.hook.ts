@@ -127,6 +127,10 @@ export const useGridBoxResizing = (gridItem: GridItem) => {
       event.stopPropagation();
       event.preventDefault();
 
+      window.addEventListener("mousemove", handleMouseMove);
+      window.addEventListener("mouseup", handleStopResizing);
+      window.addEventListener("mouseleave", handleStopResizing);
+
       if (!gridItemBox) return;
       minMaxDimensions = getMinMaxDimensionsForGridItemBox(
         gridItem,
@@ -147,10 +151,6 @@ export const useGridBoxResizing = (gridItem: GridItem) => {
         width: Math.abs(Math.floor(gridItemBoxRect.right - event.pageX)) || 0,
         height: Math.abs(Math.floor(gridItemBoxRect.bottom - event.pageY)) || 0,
       };
-
-      window.addEventListener("mousemove", handleMouseMove);
-      window.addEventListener("mouseup", handleStopResizing);
-      window.addEventListener("mouseleave", handleStopResizing);
     };
 
     gridItemBoxResizer.addEventListener("mousedown", handleMouseDown);

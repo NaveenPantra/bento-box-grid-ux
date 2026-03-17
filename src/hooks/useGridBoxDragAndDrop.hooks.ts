@@ -73,8 +73,8 @@ export const useGridItemBoxDragAndDrop = (gridItem: GridItem) => {
             },
           },
         });
+        if (gridContainer) gridContainer.style.pointerEvents = "none";
       }
-      if (gridContainer) gridContainer.style.pointerEvents = "none";
     };
 
     const handleMouseMove = (event: MouseEvent) => {
@@ -123,6 +123,10 @@ export const useGridItemBoxDragAndDrop = (gridItem: GridItem) => {
       event.stopPropagation();
       event.preventDefault();
 
+      window.addEventListener("mousemove", handleMouseMove);
+      window.addEventListener("mouseup", handleStopResizing);
+      window.addEventListener("mouseleave", handleStopResizing);
+
       if (!gridItemBox) return;
       minMaxDimensions = getMinMaxDimensionsForGridItemBox(
         gridItem,
@@ -145,10 +149,6 @@ export const useGridItemBoxDragAndDrop = (gridItem: GridItem) => {
       };
 
       initialGridItemboxPositon = getGridItemPositions(gridItem, gridConfig);
-
-      window.addEventListener("mousemove", handleMouseMove);
-      window.addEventListener("mouseup", handleStopResizing);
-      window.addEventListener("mouseleave", handleStopResizing);
     };
 
     gridItemBox.addEventListener("mousedown", handleMouseDown);
