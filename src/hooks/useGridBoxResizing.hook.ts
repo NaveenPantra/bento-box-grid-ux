@@ -106,8 +106,8 @@ export const useGridBoxResizing = (gridItem: GridItem) => {
 
         lastCalculatedDimensions = getGridItemBoxGridPositionsWithDimensions(
           gridContainerDomRect,
-          gridContainerScrollTop,
           gridContainerScrollLeft,
+          gridContainerScrollTop,
           gridItemBoxRect,
           gridConfig,
         );
@@ -210,7 +210,9 @@ export const getGridItemBoxGridPositionsWithDimensions = (
   gridConfig: GridConfig,
 ) => {
   const gridItemBoxLeftPos =
-    gridItemBoxDomRect.x + gridContainerScrollLeft - gridContainerDomRect.x;
+    gridItemBoxDomRect.left +
+    gridContainerScrollLeft -
+    gridContainerDomRect.left;
   const col = Math.round(
     gridItemBoxLeftPos / (gridConfig.cellWidth + gridConfig.colGap),
   );
@@ -222,7 +224,7 @@ export const getGridItemBoxGridPositionsWithDimensions = (
     colSpan * (gridConfig.cellWidth + gridConfig.colGap) - gridConfig.colGap;
 
   const gridItemBoxTopPos =
-    gridItemBoxDomRect.y + gridContainerScrollTop - gridContainerDomRect.y;
+    gridItemBoxDomRect.top + gridContainerScrollTop - gridContainerDomRect.top;
   const row = Math.round(
     gridItemBoxTopPos / (gridConfig.cellHeight + gridConfig.rowGap),
   );
