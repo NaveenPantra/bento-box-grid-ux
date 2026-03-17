@@ -13,7 +13,7 @@
 
 .grid-renderer-container:has(.grid-item-box[data-grid-item-mutation="true"])
     .grid-item-box:not([data-grid-item-mutation="true"]) {
-    opacity: 0.1;
+    opacity: 0.5;
     /*animation: pulse 1.5s linear infinite;*/
 }
 
