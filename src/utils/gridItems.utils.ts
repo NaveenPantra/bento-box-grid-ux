@@ -56,7 +56,7 @@ export const getGridItemPositions = (
   };
 };
 
-// export const getGridItemConfigForDimensions = () => {};
+export const getGridItemConfigForDimensions = () => {};
 
 export const isGridItemOutOfBounds = (
   gridItem: GridItem,

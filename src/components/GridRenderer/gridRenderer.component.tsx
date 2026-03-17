@@ -6,6 +6,7 @@ import "./gridRenderer.styles.css";
 
 import GridItemBox from "@bento-box/components/GridRenderer/GridItem/gridItemBox.component";
 import { useDebouncedGridStateContexts } from "@bento-box/hooks/useDebouncedGridStateContexts.hook";
+import { DOM_IDS } from "@bento-box/constants/dom.constants";
 
 export type GridRendererProps = {
   children?: React.ReactNode;
@@ -26,7 +27,10 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
         Grid
       </legend>
 
-      <section className="grid-renderer-container overflow-scroll relative">
+      <section
+        id={DOM_IDS.GRID_CONTAINER}
+        className="grid-renderer-container overflow-scroll relative"
+      >
         {gridValidationResult.adjMatrix.map((row, rowIndex) => {
           return (
             <div key={rowIndex} className="flex w-max">
@@ -53,7 +57,7 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
                           : gridConfig.rowGap,
                       backgroundColor: hasError ? "transparent" : "red",
                       animation: hasError ? "none" : "var(--animate-pulse)",
-                      borderColor: inRegion ? "transparent" : "white",
+                      // borderColor: inRegion ? "transparent" : "white",
                     }}
                     className="border border-white rounded-none flex items-center justify-center box-border"
                   >
