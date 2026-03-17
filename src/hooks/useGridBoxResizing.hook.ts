@@ -49,7 +49,7 @@ export const useGridBoxResizing = (gridItem: GridItem) => {
     let initialMousePositonLeftOvers: { width: number; height: number };
     let lastCalculatedDimensions: GridShadowPositionsAndDimensions;
 
-    const handleStopResizing = (event: MouseEvent) => {
+    const handleStopResizing = () => {
       gridItemBox?.setAttribute?.(
         DOM_ATTRIBUTES.DATA_GRID_ITEM_MUTATION,
         "false",
