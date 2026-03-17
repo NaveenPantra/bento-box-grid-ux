@@ -1,14 +1,19 @@
 import React from "react";
 
 import {
+  MinMaxGridItemBoxDimensions,
+  GridShadowPositionsAndDimensions,
+  getMinMaxDimensionsForGridItemBox,
+  getGridItemBoxGridPositionsWithDimensions,
+} from "@bento-box/utils/gridItems.utils";
+import {
   GridItem,
   GridItemActionTypesEnum,
 } from "@bento-box/reducer/gridItems.reducer";
-import { DOM_ATTRIBUTES, DOM_IDS } from "@bento-box/constants/dom.constants";
-import { useDebouncedGridConfigContext } from "./useDebouncedGridConfigContext.hook";
-import { GridConfig } from "@bento-box/reducer/gridConfig.reducer";
 import { getColorWithOpacity } from "@bento-box/utils/colors.utils";
+import { DOM_ATTRIBUTES, DOM_IDS } from "@bento-box/constants/dom.constants";
 import { useDebouncedGridItemsContext } from "./useDebouncedGridItemsContext.hook";
+import { useDebouncedGridConfigContext } from "./useDebouncedGridConfigContext.hook";
 
 export const useGridBoxResizing = (gridItem: GridItem) => {
   const { gridConfig } = useDebouncedGridConfigContext();
@@ -163,87 +168,4 @@ export const useGridBoxResizing = (gridItem: GridItem) => {
       nodesCleanUp();
     };
   }, [gridItem, gridConfig, gridItemsActionDispatcher]);
-};
-
-export type MinMaxGridItemBoxDimensions = {
-  maxHeight: number;
-  maxWidth: number;
-  minWidth: number;
-  minHeight: number;
-};
-export const getMinMaxDimensionsForGridItemBox = (
-  gridItem: GridItem,
-  gridConfig: GridConfig,
-) => {
-  const colsOnRight = Math.abs(gridConfig.cols - gridItem.col);
-  const maxWidth =
-    colsOnRight * gridConfig.cellWidth + (colsOnRight - 1) * gridConfig.colGap;
-
-  const rownOnBottom = Math.abs(gridConfig.rows - gridItem.row);
-  const maxHeight =
-    rownOnBottom * gridConfig.cellHeight +
-    (rownOnBottom - 1) * gridConfig.rowGap;
-
-  return {
-    maxHeight,
-    maxWidth,
-    minWidth: gridConfig.cellWidth,
-    minHeight: gridConfig.cellHeight,
-  };
-};
-
-export type GridShadowPositionsAndDimensions = {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-  row: number;
-  col: number;
-  rowSpan: number;
-  colSpan: number;
-};
-export const getGridItemBoxGridPositionsWithDimensions = (
-  gridContainerDomRect: DOMRect,
-  gridContainerScrollLeft: number,
-  gridContainerScrollTop: number,
-  gridItemBoxDomRect: DOMRect,
-  gridConfig: GridConfig,
-) => {
-  const gridItemBoxLeftPos =
-    gridItemBoxDomRect.left +
-    gridContainerScrollLeft -
-    gridContainerDomRect.left;
-  const col = Math.round(
-    gridItemBoxLeftPos / (gridConfig.cellWidth + gridConfig.colGap),
-  );
-  const colSpan = Math.round(
-    gridItemBoxDomRect.width / (gridConfig.cellWidth + gridConfig.colGap),
-  );
-  const left = col * (gridConfig.cellWidth + gridConfig.colGap);
-  const width =
-    colSpan * (gridConfig.cellWidth + gridConfig.colGap) - gridConfig.colGap;
-
-  const gridItemBoxTopPos =
-    gridItemBoxDomRect.top + gridContainerScrollTop - gridContainerDomRect.top;
-  const row = Math.round(
-    gridItemBoxTopPos / (gridConfig.cellHeight + gridConfig.rowGap),
-  );
-  const rowSpan = Math.round(
-    gridItemBoxDomRect.height / (gridConfig.cellHeight + gridConfig.rowGap),
-  );
-  const top = row * (gridConfig.cellHeight + gridConfig.rowGap);
-  const height =
-    rowSpan * (gridConfig.cellHeight + gridConfig.rowGap) - gridConfig.rowGap;
-
-  return {
-    left,
-    top,
-    width: Math.max(width, gridConfig.cellWidth),
-    height: Math.max(height, gridConfig.cellHeight),
-
-    row,
-    col,
-    rowSpan,
-    colSpan,
-  };
 };
