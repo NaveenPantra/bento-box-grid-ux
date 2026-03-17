@@ -74,6 +74,7 @@ export const useGridItemBoxDragAndDrop = (gridItem: GridItem) => {
           },
         });
       }
+      if (gridContainer) gridContainer.style.pointerEvents = "none";
     };
 
     const handleMouseMove = (event: MouseEvent) => {
@@ -92,8 +93,8 @@ export const useGridItemBoxDragAndDrop = (gridItem: GridItem) => {
           initialGridItemboxPositon.top +
           (Math.floor(pageY - initialMousePositon.pageY) || 0);
 
-        if (left < -5) return;
-        if (top < -5) return;
+        // if (left < -5) return;
+        // if (top < -5) return;
 
         gridItemBox.style.translate = `${left}px ${top}px`;
 
@@ -151,6 +152,7 @@ export const useGridItemBoxDragAndDrop = (gridItem: GridItem) => {
     };
 
     gridItemBox.addEventListener("mousedown", handleMouseDown);
+    if (gridContainer) gridContainer.style.pointerEvents = "auto";
 
     const cleanUpListeners = () => {
       console.log("cleanUpListeners DnD");

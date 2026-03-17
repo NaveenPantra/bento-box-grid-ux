@@ -1,3 +1,7 @@
+.grid-renderer-container {
+    user-select: none;
+}
+
 .grid-renderer-container:has(.grid-item-box[data-grid-item-mutation="true"])
     .grid-item-box[data-grid-item-mutation="true"] {
     /*opacity: 0.5;*/

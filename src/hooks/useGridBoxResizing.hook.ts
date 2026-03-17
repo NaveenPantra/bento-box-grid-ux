@@ -79,6 +79,7 @@ export const useGridBoxResizing = (gridItem: GridItem) => {
             },
           },
         });
+        if (gridContainer) gridContainer.style.pointerEvents = "none";
       }
     };
 
@@ -153,6 +154,7 @@ export const useGridBoxResizing = (gridItem: GridItem) => {
     };
 
     gridItemBoxResizer.addEventListener("mousedown", handleMouseDown);
+    if (gridContainer) gridContainer.style.pointerEvents = "auto";
 
     const cleanUpListeners = () => {
       console.log("cleanUpListeners resize");
