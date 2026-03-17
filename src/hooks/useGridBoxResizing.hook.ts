@@ -141,7 +141,6 @@ export const useGridBoxResizing = (gridItem: GridItem) => {
         getColorWithOpacity(gridItem.color, 200),
       );
 
-      console.log({ minMaxDimensions });
       const gridItemBoxRect: DOMRect = gridItemBox.getBoundingClientRect();
       initialMousePositonLeftOvers = {
         width: Math.abs(Math.floor(gridItemBoxRect.right - event.pageX)) || 0,
@@ -156,7 +155,7 @@ export const useGridBoxResizing = (gridItem: GridItem) => {
     gridItemBoxResizer.addEventListener("mousedown", handleMouseDown);
 
     const cleanUpListeners = () => {
-      console.log("cleanUpListeners");
+      console.log("cleanUpListeners resize");
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseup", handleStopResizing);
       window.removeEventListener("mouseleave", handleStopResizing);

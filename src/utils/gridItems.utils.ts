@@ -21,11 +21,18 @@ export const getDefaultGridItemState = (
   };
 };
 
+export type GridItemPositions = {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+};
+
 // Handle error? No, this will do for now.
 export const getGridItemPositions = (
   gridItem: GridItem,
   gridConfig: GridConfig,
-): { top: number; left: number; width: number; height: number } => {
+): GridItemPositions => {
   const row = Math.abs(Number(gridItem.row)) || 0;
   const rowSpan = Math.abs(Number(gridItem.rowSpan)) || 1;
   const rowGap = Math.abs(Number(gridConfig.rowGap)) || 0;

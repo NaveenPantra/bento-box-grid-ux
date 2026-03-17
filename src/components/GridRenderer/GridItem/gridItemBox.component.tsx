@@ -11,6 +11,7 @@ import { getGridItemPositions } from "@bento-box/utils/gridItems.utils";
 import { getColorWithOpacity } from "@bento-box/utils/colors.utils";
 import { useGridBoxResizing } from "@bento-box/hooks/useGridBoxResizing.hook";
 import { DOM_ATTRIBUTES, DOM_IDS } from "@bento-box/constants/dom.constants";
+import { useGridItemBoxDragAndDrop } from "@bento-box/hooks/useGridBoxDragAndDrop.hooks";
 
 export type GridItemBoxProps = {
   gridItem: GridItem;
@@ -32,6 +33,7 @@ const GridItemBox: React.FC<GridItemBoxProps> = ({
   }, [gridItem, gridConfig, hasError]);
 
   useGridBoxResizing(gridItem);
+  useGridItemBoxDragAndDrop(gridItem);
 
   return (
     <>

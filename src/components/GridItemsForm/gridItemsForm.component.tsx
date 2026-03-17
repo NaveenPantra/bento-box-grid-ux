@@ -50,8 +50,6 @@ const GridItems: React.FC<GridItemsProps> = ({}) => {
       const id = event.target.closest("[data-grid-item]")?.id;
       if (!id) return;
 
-      console.log({ value });
-
       gridItemsActionDispatcher({
         type: GridItemActionTypesEnum.Update,
         payload: {
