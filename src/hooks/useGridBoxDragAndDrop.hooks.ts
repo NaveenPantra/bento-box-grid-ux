@@ -166,6 +166,7 @@ export const useGridItemBoxDragAndDrop = (gridItem: GridItem) => {
       gridItemBox?.removeEventListener?.("mousedown", handleMouseDown);
       cleanUpListeners();
       nodesCleanUp();
+      if (gridContainer) gridContainer.style.pointerEvents = "auto";
     };
   }, [gridItem, gridConfig, gridItemsActionDispatcher]);
 };

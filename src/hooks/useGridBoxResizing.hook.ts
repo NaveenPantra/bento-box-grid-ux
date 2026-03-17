@@ -167,6 +167,7 @@ export const useGridBoxResizing = (gridItem: GridItem) => {
       gridItemBoxResizer?.removeEventListener?.("mousedown", handleMouseDown);
       cleanUpListeners();
       nodesCleanUp();
+      if (gridContainer) gridContainer.style.pointerEvents = "auto";
     };
   }, [gridItem, gridConfig, gridItemsActionDispatcher]);
 };
