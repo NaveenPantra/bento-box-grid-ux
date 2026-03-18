@@ -81,7 +81,7 @@ export const initialGridItemsReducerState: GridItemsReducerState = {
       maxCol: null,
       rowSpan: 6,
       colSpan: 6,
-      color: "#bbff00",
+      color: "#74ee15",
     },
     {
       id: "3d9863de-d40a-45e9-acac-054fab05a646",
@@ -146,7 +146,7 @@ export const initialGridItemsReducerState: GridItemsReducerState = {
       maxCol: null,
       rowSpan: 4,
       colSpan: 3,
-      color: "#ff7300",
+      color: "#ff3b94",
     },
   ],
 };
