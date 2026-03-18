@@ -5,10 +5,10 @@ import TodoDialog from "../TodoDialog/todoDialog.component";
 
 const Header = () => {
   return (
-    <header className="flex sticky top-0 z-50">
-      <nav className="w-full backdrop-blur-md border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between h-16">
+    <header className="flex">
+      <nav className="w-full">
+        <div className="">
+          <div className="flex items-center justify-between ">
             <div className="flex items-center gap-3">
               <span className="text-white text-xl font-bold">
                 Grid Designer

@@ -120,8 +120,8 @@ export const useGridItemBoxDragAndDrop = (gridItem: GridItem) => {
     };
 
     const handleMouseDown = (event: MouseEvent) => {
-      event.stopPropagation();
-      event.preventDefault();
+      // event.stopPropagation();
+      // event.preventDefault();
 
       window.addEventListener("mousemove", handleMouseMove);
       window.addEventListener("mouseup", handleStopResizing);

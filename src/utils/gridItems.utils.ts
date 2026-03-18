@@ -1,20 +1,12 @@
 import { GridItem } from "@bento-box/reducer/gridItems.reducer";
 import { GridConfig } from "@bento-box/reducer/gridConfig.reducer";
 
-export const getDefaultGridItemState = (
-  name: string,
-  maxRow?: number,
-  maxCol?: number,
-): GridItem => {
+export const getDefaultGridItemState = (name: string): GridItem => {
   return {
     id: crypto.randomUUID(),
     name,
     row: 0,
-    minRow: 0,
-    maxRow: maxRow ?? Infinity,
     col: 0,
-    minCol: 0,
-    maxCol: maxCol ?? Infinity,
     rowSpan: 1,
     colSpan: 1,
     color: "#ffffffff",

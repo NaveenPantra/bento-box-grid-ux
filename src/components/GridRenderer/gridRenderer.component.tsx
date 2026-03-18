@@ -7,6 +7,9 @@ import "./gridRenderer.styles.css";
 import GridItemBox from "@bento-box/components/GridRenderer/GridItem/gridItemBox.component";
 import { useDebouncedGridStateContexts } from "@bento-box/hooks/useDebouncedGridStateContexts.hook";
 import { DOM_IDS } from "@bento-box/constants/dom.constants";
+import { GridStateDownloader } from "../GridStateDownloader/gridStateDownloader.component";
+import DeviceFrameRenderer from "../DeviceFrameRenderer/deviceFrameRenderer.component";
+import GridRenderStartPointSliders from "../GridRenderTopAndLeftPointSliders/gridRenderTopPointSlider.component";
 
 export type GridRendererProps = {
   children?: React.ReactNode;
@@ -22,69 +25,74 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
 
   return (
     // find out why only grid => mdn
-    <fieldset className="grid p-5 flex-1 border border-gray-50 h-full w-full overflow-scroll">
-      <legend className="px-1 bg-white text-background font-semibold">
-        Grid
+    <fieldset className="grid p-5 flex-1 border border-gray-50 h-full w-full relative">
+      <legend className="px-1 bg-white text-background flex gap-2 items-center justify-center">
+        <span className="font-semibold">Grid</span>
+        <GridStateDownloader />
       </legend>
 
-      <section
-        id={DOM_IDS.GRID_CONTAINER}
-        className="grid-renderer-container overflow-scroll relative"
-      >
-        {gridValidationResult.adjMatrix.map((row, rowIndex) => {
-          return (
-            <div key={rowIndex} className="flex w-max">
-              {row.map((col, colIndex) => {
-                const hasError =
-                  gridValidationResult.adjMatrix?.[rowIndex]?.[colIndex]?.items
-                    ?.length <= 1;
+      {/*<GridRenderStartPointSliders />*/}
 
-                const inRegion =
-                  gridValidationResult.adjMatrix?.[rowIndex]?.[colIndex]?.items
-                    ?.length >= 1;
+      <DeviceFrameRenderer>
+        <section
+          id={DOM_IDS.GRID_CONTAINER}
+          className="grid-renderer-container overflow-scroll relative"
+        >
+          {gridValidationResult.adjMatrix.map((row, rowIndex) => {
+            return (
+              <div key={rowIndex} className="flex w-max">
+                {row.map((col, colIndex) => {
+                  const hasError =
+                    gridValidationResult.adjMatrix?.[rowIndex]?.[colIndex]
+                      ?.items?.length <= 1;
 
-                return (
-                  <div
-                    key={col.id}
-                    style={{
-                      width: gridConfig.cellWidth,
-                      height: gridConfig.cellHeight,
-                      marginRight:
-                        colIndex === row.length - 1 ? 0 : gridConfig.colGap,
-                      marginBottom:
-                        rowIndex === gridValidationResult.adjMatrix.length - 1
-                          ? 0
-                          : gridConfig.rowGap,
-                      backgroundColor: hasError ? "transparent" : "red",
-                      animation: hasError ? "none" : "var(--animate-pulse)",
-                      // borderColor: inRegion ? "transparent" : "white",
-                    }}
-                    className="border border-white rounded-none flex items-center justify-center box-border"
-                  >
-                    <span className="truncate">
-                      {rowIndex} - {colIndex}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          );
-        })}
+                  const inRegion =
+                    gridValidationResult.adjMatrix?.[rowIndex]?.[colIndex]
+                      ?.items?.length >= 1;
 
-        {gridItems.map((gridItem) => {
-          const hasError = gridValidationResult.conflictingCellIds.has(
-            gridItem.id,
-          );
-          return (
-            <GridItemBox
-              key={`renderedItem-${gridItem.id}`}
-              gridItem={gridItem}
-              gridConfig={gridConfig}
-              hasError={hasError}
-            />
-          );
-        })}
-      </section>
+                  return (
+                    <div
+                      key={col.id}
+                      style={{
+                        width: gridConfig.cellWidth,
+                        height: gridConfig.cellHeight,
+                        marginRight:
+                          colIndex === row.length - 1 ? 0 : gridConfig.colGap,
+                        marginBottom:
+                          rowIndex === gridValidationResult.adjMatrix.length - 1
+                            ? 0
+                            : gridConfig.rowGap,
+                        backgroundColor: hasError ? "transparent" : "red",
+                        animation: hasError ? "none" : "var(--animate-pulse)",
+                        // borderColor: inRegion ? "transparent" : "white",
+                      }}
+                      className="border border-white rounded-none flex items-center justify-center box-border"
+                    >
+                      <span className="truncate">
+                        {rowIndex} - {colIndex}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })}
+
+          {gridItems.map((gridItem) => {
+            const hasError = gridValidationResult.conflictingCellIds.has(
+              gridItem.id,
+            );
+            return (
+              <GridItemBox
+                key={`renderedItem-${gridItem.id}`}
+                gridItem={gridItem}
+                gridConfig={gridConfig}
+                hasError={hasError}
+              />
+            );
+          })}
+        </section>
+      </DeviceFrameRenderer>
     </fieldset>
   );
 };

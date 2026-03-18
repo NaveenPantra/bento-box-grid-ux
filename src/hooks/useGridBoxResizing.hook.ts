@@ -84,7 +84,7 @@ export const useGridBoxResizing = (gridItem: GridItem) => {
     };
 
     const handleMouseMove = (event: MouseEvent) => {
-      event.stopPropagation();
+      // event.stopPropagation();
       requestAnimationFrame(() => {
         if (!gridItemBox) return;
         if (!gridItemBoxShadow) return;

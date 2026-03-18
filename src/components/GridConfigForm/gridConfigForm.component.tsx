@@ -7,6 +7,10 @@ import {
 } from "@bento-box/reducer/gridConfig.reducer";
 import { useGridConfigContext } from "@bento-box/contexts/gridConfig.context";
 
+// const crypto = {
+//   randomUUID: () => Math.random().toString(),
+// };
+
 const gridFormFieldsList: ({
   label: string;
   name: keyof GridConfig;
@@ -77,16 +81,13 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
 
   return (
     <form>
-      <fieldset className="p-5 border border-gray-50 flex flex-row gap-3 flex-wrap items-center">
+      <fieldset className="p-5 border border-gray-50 grid grid-cols-3 grid-rows-2 gap-2">
         <legend className="px-1 bg-white text-background font-semibold">
           Grid Properties
         </legend>
         {gridFormFieldsList.map((formField) => {
           return (
-            <div
-              key={formField.name}
-              className="flex flex-col gap-0.5 w-[250px]"
-            >
+            <div key={formField.name} className="flex flex-col gap-0.5">
               <label className="block" htmlFor={formField.id}>
                 <span className="text-sm font-medium text-white">
                   {formField.label}
