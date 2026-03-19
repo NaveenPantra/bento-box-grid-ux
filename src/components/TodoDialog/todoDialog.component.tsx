@@ -44,6 +44,8 @@ const TodoDialog = () => {
               Implement cell width & height as %&apos;s of screen width/some
               reference.
             </li>
+            <li>Autoscroll when dragging items near the edge of the grid.</li>
+            <li>Minimize grid properties input elements with fieldset and legend</li>
           </ol>
         </article>
 

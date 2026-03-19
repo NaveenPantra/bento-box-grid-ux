@@ -20,9 +20,9 @@ const dirs = [
   [-1, -1],
 ];
 
-// const crypto = {
-//   randomUUID: () => Math.random().toString(),
-// };
+const crypto = {
+  randomUUID: () => Math.random().toString(),
+};
 
 self.onmessage = (event: MessageEvent<GridValidationWorkerAction>) => {
   switch (event.data.type) {

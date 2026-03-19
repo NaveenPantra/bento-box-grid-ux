@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { DOM_IDS } from "@bento-box/constants/dom.constants";
 
 const DEVICES_CONFIG = {
   IPHONE_15_PRO_MAX: {
@@ -21,8 +22,21 @@ const DeviceFrameRenderer: React.FC<DeviceFrameRendererProps> = ({
 }) => {
   return (
     <>
-      <div className="w-full overflow-hidden">
-        <div className="w-full overflow-scroll h-full">{children}</div>
+      <div
+        id={DOM_IDS.GRID_FRAME_TRANSLATE_CONTAINER}
+        className="w-full overflow-scroll"
+        style={{
+          // @ts-expect-error custom properties
+          "--ty": '0px',
+          "--tx": '0px',
+          "--mh": "100%",
+          "--mw": "100%",
+          translate: `var(--tx) var(--ty)`,
+          maxHeight: "var(--mh)",
+          maxWidth: "var(--mw)",
+        }}
+      >
+        {children}
       </div>
       {/*<img
         src="/iphone-15-pro-max-frame.png"

@@ -7,9 +7,9 @@ import {
 } from "@bento-box/reducer/gridConfig.reducer";
 import { useGridConfigContext } from "@bento-box/contexts/gridConfig.context";
 
-// const crypto = {
-//   randomUUID: () => Math.random().toString(),
-// };
+const crypto = {
+  randomUUID: () => Math.random().toString(),
+};
 
 const gridFormFieldsList: ({
   label: string;

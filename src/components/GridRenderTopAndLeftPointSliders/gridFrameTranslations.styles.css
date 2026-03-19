@@ -1,0 +1,3 @@
+.frame-translation-slider-button:hover + div {
+    opacity: 1;
+}

@@ -25,13 +25,14 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
 
   return (
     // find out why only grid => mdn
-    <fieldset className="grid p-5 flex-1 border border-gray-50 h-full w-full relative">
-      <legend className="px-1 bg-white text-background flex gap-2 items-center justify-center">
+    <fieldset
+      id={DOM_IDS.GRID_CONTAINER_HOLDER}
+      className="grid p-[20px] flex-1 border border-gray-50 h-full w-full relative"
+    >
+      <legend className="z-1 px-1 bg-white text-background flex gap-2 items-center justify-center">
         <span className="font-semibold">Grid</span>
         <GridStateDownloader />
       </legend>
-
-      {/*<GridRenderStartPointSliders />*/}
 
       <DeviceFrameRenderer>
         <section
@@ -93,6 +94,8 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
           })}
         </section>
       </DeviceFrameRenderer>
+
+      <GridRenderStartPointSliders />
     </fieldset>
   );
 };
