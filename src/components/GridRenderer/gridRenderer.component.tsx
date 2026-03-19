@@ -11,6 +11,9 @@ import { GridStateDownloader } from "../GridStateDownloader/gridStateDownloader.
 import DeviceFrameRenderer from "../DeviceFrameRenderer/deviceFrameRenderer.component";
 import GridRenderStartPointSliders from "../GridRenderTopAndLeftPointSliders/gridRenderTopPointSlider.component";
 import GridDevicesSelectors from "../GridDevicesSelecotrs/gridDevicesSelectors.component";
+import { useDebouncedGeneralGridVisualOptionsContext } from "@bento-box/hooks/useDebouncedGeneralGridVisualOptionsContext.hook";
+import { useDebouncedGridFrameTranslationContext } from "@bento-box/hooks/useDebouncedGridFrameTrnslationContext.hook";
+import { GridFrameTranslationActionsEnum } from "@bento-box/reducer/gridFrameTranslation.reducer";
 
 export type GridRendererProps = {
   children?: React.ReactNode;
@@ -23,6 +26,23 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
     },
     gridValidationResult,
   } = useDebouncedGridStateContexts(500);
+
+  const { generalGridVisualOptionsState } =
+    useDebouncedGeneralGridVisualOptionsContext();
+  const { gridFrameTranslationActionDispatcher } =
+    useDebouncedGridFrameTranslationContext();
+
+  React.useEffect(() => {
+    if (!generalGridVisualOptionsState.showRulers) {
+      gridFrameTranslationActionDispatcher({
+        type: GridFrameTranslationActionsEnum.Set,
+        payload: { left: 0, top: 0, height: "100%", width: "100%" },
+      });
+    }
+  }, [
+    generalGridVisualOptionsState.showRulers,
+    gridFrameTranslationActionDispatcher,
+  ]);
 
   return (
     // find out why only grid => mdn
@@ -99,7 +119,9 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
         </section>
       </DeviceFrameRenderer>
 
-      <GridRenderStartPointSliders />
+      {generalGridVisualOptionsState.showRulers && (
+        <GridRenderStartPointSliders />
+      )}
     </fieldset>
   );
 };
