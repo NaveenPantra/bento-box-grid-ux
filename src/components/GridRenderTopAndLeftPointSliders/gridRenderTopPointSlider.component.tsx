@@ -65,17 +65,7 @@ const GridRenderStartPointSliders: React.FC<
         <div id={DOM_IDS.GRID_MAX_HEIGHT_SLIDER_LINE} className="absolute top-1/2 left-0 -translate-y-1/2 w-full h-px bg-white pointer-events-none transition-opacity duration-300"></div>
       </div>
 
-
-
-
-
-
-
-
-
-
-
-      <div id={DOM_IDS.GRID_TRANSLATE_LEFT_SLIDER_CONTAINER} className="absolute bottom-0 left-0 h-full rotate-180">
+      <div id={DOM_IDS.GRID_TRANSLATE_LEFT_SLIDER_CONTAINER} className="absolute bottom-0 left-0 h-full rotate-180 pointer-events-none">
         <button
           id={DOM_IDS.GRID_TRANSLATE_LEFT_SLIDER}
           className="frame-translation-slider-button pointer-events-auto relative -top-5 cursor-grab active:cursor-grabbing flex text-3xl rotate-90"
@@ -83,19 +73,10 @@ const GridRenderStartPointSliders: React.FC<
           {/* @ts-expect-error custom element */}
           <ion-icon name="caret-forward-outline" className="pointer-events-none"></ion-icon>
         </button>
-        <div id={DOM_IDS.GRID_TRANSLATE_LEFT_SLIDER_LINE} className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-[calc(100%+12px)] bg-white "></div>
+        <div id={DOM_IDS.GRID_TRANSLATE_LEFT_SLIDER_LINE} className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-[calc(100%+12px)] bg-white pointer-events-none"></div>
       </div>
 
-
-
-
-
-
-
-
-
-
-      <div id={DOM_IDS.GRID_MAX_WIDTH_SLIDER_CONTAINER} className="absolute bottom-0 right-0 h-full rotate-180">
+      <div id={DOM_IDS.GRID_MAX_WIDTH_SLIDER_CONTAINER} className="absolute bottom-0 right-0 h-full rotate-180 pointer-events-none">
         <button
           id={DOM_IDS.GRID_MAX_WIDTH_SLIDER}
           className="frame-translation-slider-button pointer-events-auto relative -top-5 cursor-grab active:cursor-grabbing flex text-3xl rotate-90"
@@ -103,7 +84,7 @@ const GridRenderStartPointSliders: React.FC<
           {/* @ts-expect-error custom element */}
           <ion-icon name="caret-forward-outline" className="pointer-events-none"></ion-icon>
         </button>
-        <div id={DOM_IDS.GRID_MAX_WIDTH_SLIDER_LINE} className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-[calc(100%+12px)] bg-white "></div>
+        <div id={DOM_IDS.GRID_MAX_WIDTH_SLIDER_LINE} className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-[calc(100%+12px)] bg-white pointer-events-none"></div>
       </div>
     </>
   );

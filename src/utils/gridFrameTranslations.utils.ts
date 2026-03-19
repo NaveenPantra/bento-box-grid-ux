@@ -1,6 +1,7 @@
 import { GridFrameTranslation } from "@bento-box/reducer/gridFrameTranslation.reducer";
 
-// Total headache and sleep
+// using magic numbers for faster calculation instead of gettnig dom rects of sliders and grid container holder every time mouse moves
+// also using requestAnimationFrame to avoid jank and make it smoother
 
 export type GridFrameTranslationSliderMouseMoveHandlerParams = {
   event: MouseEvent;

@@ -87,19 +87,19 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
         </legend>
         {gridFormFieldsList.map((formField) => {
           return (
-            <div key={formField.name} className="flex flex-col gap-0.5">
-              <label className="block" htmlFor={formField.id}>
-                <span className="text-sm font-medium text-white">
+            <fieldset key={formField.name} className="p-1.5 border border-gray-400">
+              <legend className="px-1 text-xs">
+              <label className="contents" htmlFor={formField.id}>
                   {formField.label}
-                </span>
               </label>
+              </legend>
               <input
                 {...formField}
                 value={gridConfig[formField.name]}
                 onChange={handleOnGridConfigChange}
-                className="text-inherit p-1 border border-gray-300 rounded-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="outline-0 text-inherit w-full"
               />
-            </div>
+            </fieldset>
           );
         })}
         {/*<input
