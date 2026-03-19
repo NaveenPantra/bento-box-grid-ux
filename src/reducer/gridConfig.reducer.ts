@@ -22,12 +22,12 @@ export type SetGridConfigAction = {
 };
 
 export const initialGridConfigState: GridConfig = {
-  rows: 18,
-  cols: 15,
+  rows: 20,
+  cols: 20,
   rowGap: 10,
   colGap: 10,
-  cellHeight: 37,
-  cellWidth: 72,
+  cellHeight: 35,
+  cellWidth: 70,
 };
 
 const gridConfigReducer = (state: GridConfig, action: SetGridConfigAction) => {
