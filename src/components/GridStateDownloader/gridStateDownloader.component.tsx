@@ -29,7 +29,7 @@ export const GridStateDownloader = () => {
 
   return (
     <button
-      className="border-l border-black flex items-center px-1 h-full text-2xl cursor-pointer"
+      className="border-l border-black flex items-center p-1 h-full text-xl cursor-pointer hover:bg-black hover:text-white"
       title="Copy state to clipboard"
       onClick={handleCopyToClipboard}
     >

@@ -1,16 +1,23 @@
 import React from "react";
 import Image from "next/image";
 import { DOM_IDS } from "@bento-box/constants/dom.constants";
+import { useDebouncedGridFrameTranslationContext } from "@bento-box/hooks/useDebouncedGridFrameTrnslationContext.hook";
 
 const DEVICES_CONFIG = {
-  IPHONE_15_PRO_MAX: {
+  IPHONE: {
     width: 430,
     height: 992,
-    frameImgSrc: "/iphone-15-pro-max-frame.png",
-    parentTranslation: {
-      x: 34,
-      y: 42,
-    },
+    frameImgSrc: "/iphone.png",
+  },
+  ANDROUD: {
+    frameImgSrc: "/android.png",
+    width: 430,
+    height: 992,
+  },
+  TAB: {
+    frameImgSrc: "/tab.png",
+    width: 992,
+    height: 732,
   },
 };
 
@@ -20,6 +27,8 @@ export type DeviceFrameRendererProps = {
 const DeviceFrameRenderer: React.FC<DeviceFrameRendererProps> = ({
   children,
 }) => {
+  const { gridFrameTranslationState } =
+    useDebouncedGridFrameTranslationContext(100);
   return (
     <>
       <div
@@ -27,10 +36,10 @@ const DeviceFrameRenderer: React.FC<DeviceFrameRendererProps> = ({
         className="w-full overflow-scroll"
         style={{
           // @ts-expect-error custom properties
-          "--ty": '0px',
-          "--tx": '0px',
-          "--mh": "100%",
-          "--mw": "100%",
+          "--ty": `${gridFrameTranslationState.top ?? 0}px`,
+          "--tx": `${gridFrameTranslationState.left ?? 0}px`,
+          "--mh": `${gridFrameTranslationState.height ? `${gridFrameTranslationState.height}px` : "100%"}`,
+          "--mw": `${gridFrameTranslationState.width ? `${gridFrameTranslationState.width}px` : "100%"}`,
           translate: `var(--tx) var(--ty)`,
           maxHeight: "var(--mh)",
           maxWidth: "var(--mw)",
@@ -38,13 +47,13 @@ const DeviceFrameRenderer: React.FC<DeviceFrameRendererProps> = ({
       >
         {children}
       </div>
-      {/*<img
-        src="/iphone-15-pro-max-frame.png"
+      {/* <Image
+        src="/tab.png"
         alt=""
-        // width={430}
-        // height={992}
-        className="absolute z-10 top-1/2 -translate-y-1/2 pointer-events-none max-h-[90%] object-contain"
-      />*/}
+        width={992}
+        height={730}
+        className="absolute z-10 top-1/2 left-20 -translate-y-1/2 pointer-events-none max-h-[90%] object-contain"
+      /> */}
     </>
   );
 };

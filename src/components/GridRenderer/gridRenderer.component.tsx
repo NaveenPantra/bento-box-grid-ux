@@ -10,6 +10,7 @@ import { DOM_IDS } from "@bento-box/constants/dom.constants";
 import { GridStateDownloader } from "../GridStateDownloader/gridStateDownloader.component";
 import DeviceFrameRenderer from "../DeviceFrameRenderer/deviceFrameRenderer.component";
 import GridRenderStartPointSliders from "../GridRenderTopAndLeftPointSliders/gridRenderTopPointSlider.component";
+import GridDevicesSelectors from "../GridDevicesSelecotrs/gridDevicesSelectors.component";
 
 export type GridRendererProps = {
   children?: React.ReactNode;
@@ -31,7 +32,10 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
     >
       <legend className="z-1 px-1 bg-white text-background flex gap-2 items-center justify-center">
         <span className="font-semibold">Grid</span>
-        <GridStateDownloader />
+        <div className="flex items-center justify-center">
+          <GridStateDownloader />
+          <GridDevicesSelectors />
+        </div>
       </legend>
 
       <DeviceFrameRenderer>

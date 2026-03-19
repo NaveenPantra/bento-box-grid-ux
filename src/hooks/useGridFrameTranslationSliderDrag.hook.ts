@@ -106,17 +106,16 @@ const useTopSliderDrag = (
             // @ts-expect-error can be null but we are checking for it in the beginning of the function
             otherSliders,
           },
+          lastSlidingContext,
         });
       });
     };
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const handleMouseDown = (event: MouseEvent) => {
       if (!slider) return;
       if (!gridContainerHolder) return;
       if (!sliderLine) return;
 
-      sliderLine.style.opacity = "1";
       window.addEventListener("mousemove", handleMouseMove);
       window.addEventListener("mouseup", handleComplete);
       window.addEventListener("mouseleave", handleComplete);

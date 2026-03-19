@@ -18,12 +18,13 @@ export type GridFrameTranslationSliderMouseMoveHandlerParams = {
       maxWidthSlider: HTMLElement;
     };
   };
+  lastSlidingContext: Partial<GridFrameTranslation>;
 };
 
 export const gridFrameTopTranslationSliderMouseMoveHandler = (
   props: GridFrameTranslationSliderMouseMoveHandlerParams,
 ): Partial<GridFrameTranslation> => {
-  const { event, elements } = props;
+  const { event, elements, lastSlidingContext } = props;
 
   const { pageY } = event;
   const {
@@ -39,8 +40,8 @@ export const gridFrameTopTranslationSliderMouseMoveHandler = (
   const maxHeightSliderDomRect =
     otherSliders.maxHeightSlider.getBoundingClientRect();
 
-  if (pageY <= gridContainerHolderDomRect.top + 40) return {};
-  if (pageY >= maxHeightSliderDomRect.top - 100) return {};
+  if (pageY <= gridContainerHolderDomRect.top + 40) return lastSlidingContext;
+  if (pageY >= maxHeightSliderDomRect.top - 100) return lastSlidingContext;
 
   let top = Math.floor(pageY - gridContainerHolderDomRect.top - 40);
   top = Math.max(top, 0);
@@ -62,7 +63,7 @@ export const gridFrameTopTranslationSliderMouseMoveHandler = (
 export const gridFrameMaxHeightSliderMouseMoveHandler = (
   props: GridFrameTranslationSliderMouseMoveHandlerParams,
 ): Partial<GridFrameTranslation> => {
-  const { event, elements } = props;
+  const { event, elements, lastSlidingContext } = props;
 
   const { pageY } = event;
   const {
@@ -77,7 +78,7 @@ export const gridFrameMaxHeightSliderMouseMoveHandler = (
 
   const topSliderDomRect = otherSliders.topSlider.getBoundingClientRect();
 
-  if (pageY <= topSliderDomRect.bottom + 100) return {};
+  if (pageY <= topSliderDomRect.bottom + 100) return lastSlidingContext;
 
   const translateY = Math.round(
     Math.max(gridContainerHolderDomRect.bottom - pageY - 15, 0),
@@ -92,7 +93,7 @@ export const gridFrameMaxHeightSliderMouseMoveHandler = (
     topOfHeightSliderAfterTranslate - topSliderDomRect.bottom + 5,
   );
 
-  if (maxHeight < 100) return {};
+  if (maxHeight < 100) return lastSlidingContext;
 
   //   let maxHeight = 100;
   //   let pageYInGridContainerHolder = pageY - gridContainerHolderDomRect.top;
@@ -111,7 +112,7 @@ export const gridFrameMaxHeightSliderMouseMoveHandler = (
 export const gridFrameLeftTranslationSliderMouseMoveHandler = (
   props: GridFrameTranslationSliderMouseMoveHandlerParams,
 ): Partial<GridFrameTranslation> => {
-  const { event, elements } = props;
+  const { event, elements, lastSlidingContext } = props;
 
   const { pageX } = event;
   const {
@@ -127,8 +128,8 @@ export const gridFrameLeftTranslationSliderMouseMoveHandler = (
   const maxWidthSliderDomRect =
     otherSliders.maxWidthSlider.getBoundingClientRect();
 
-  if (pageX <= gridContainerHolderDomRect.left) return {};
-  if (pageX >= maxWidthSliderDomRect.left - 100) return {};
+  if (pageX <= gridContainerHolderDomRect.left) return lastSlidingContext;
+  if (pageX >= maxWidthSliderDomRect.left - 100) return lastSlidingContext;
 
   let left = Math.floor(pageX - gridContainerHolderDomRect.left - 15);
   left = Math.max(left, 0);
@@ -149,7 +150,7 @@ export const gridFrameLeftTranslationSliderMouseMoveHandler = (
 export const gridFrameMaxWidthSliderMouseMoveHandler = (
   props: GridFrameTranslationSliderMouseMoveHandlerParams,
 ): Partial<GridFrameTranslation> => {
-  const { event, elements } = props;
+  const { event, elements, lastSlidingContext } = props;
 
   const { pageX } = event;
   const {
@@ -164,7 +165,7 @@ export const gridFrameMaxWidthSliderMouseMoveHandler = (
 
   const leftSliderDomRect = otherSliders.leftSlider.getBoundingClientRect();
 
-  if (pageX <= leftSliderDomRect.right + 100) return {};
+  if (pageX <= leftSliderDomRect.right + 100) return lastSlidingContext;
 
   const translateX = Math.round(
     Math.max(gridContainerHolderDomRect.right - pageX - 15, 0),
@@ -179,7 +180,7 @@ export const gridFrameMaxWidthSliderMouseMoveHandler = (
     leftOfWidthSliderAfterTranslate - leftSliderDomRect.right + 5,
   );
 
-  if (maxWidth < 100) return {};
+  if (maxWidth < 100) return lastSlidingContext;
 
   requestAnimationFrame(() => {
     sliderContainer.style.transform = `translateX(${translateX}px)`;
