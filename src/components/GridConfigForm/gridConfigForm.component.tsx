@@ -1,11 +1,16 @@
 "use client";
 
 import React from "react";
+import "./gridConfigForm.styles.css";
+
 import {
   GridConfig,
   GridConfigActionsEnum,
+  UpdateGridConfigAction,
 } from "@bento-box/reducer/gridConfig.reducer";
 import { useGridConfigContext } from "@bento-box/contexts/gridConfig.context";
+import { GRID_CONFIG_FORM_FIELDS_NAMES } from "@bento-box/constants/gridConfig.constants";
+import { updateGridConfigPayloadForCellDimensionsByReference } from "@bento-box/utils/gridConfig.utils";
 
 const crypto = {
   randomUUID: () => Math.random().toString(),
@@ -72,11 +77,43 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
         Number(event.target.value) ||
         (0 as unknown as GridConfig[keyof GridConfig]);
       gridConfigActionDispatcher({
-        type: GridConfigActionsEnum.Set,
-        payload: { fieldName, value },
-      });
+        type: GridConfigActionsEnum.Update,
+        payload: { [fieldName]: value },
+      } as UpdateGridConfigAction);
     },
     [gridConfigActionDispatcher],
+  );
+
+  const handleOnReferenceToggle = React.useCallback(
+    (event: React.ChangeEvent<HTMLInputElement>) => {
+      let payload: GridConfig = {
+        ...gridConfig,
+        [event.target.name]: event.target.checked,
+      };
+      payload = updateGridConfigPayloadForCellDimensionsByReference(payload);
+      gridConfigActionDispatcher({
+        type: GridConfigActionsEnum.Update,
+        payload,
+      } as UpdateGridConfigAction);
+    },
+    [gridConfigActionDispatcher, gridConfig],
+  );
+
+  const handleFrameDimensionsChange = React.useCallback(
+    (event: React.ChangeEvent<HTMLInputElement>) => {
+      let payload: GridConfig = {
+        ...gridConfig,
+        [event.target.name]: Number(event.target.value) || 0,
+      };
+
+      payload = updateGridConfigPayloadForCellDimensionsByReference(payload);
+
+      gridConfigActionDispatcher({
+        type: GridConfigActionsEnum.Update,
+        payload,
+      } as UpdateGridConfigAction);
+    },
+    [gridConfigActionDispatcher, gridConfig],
   );
 
   return (
@@ -87,26 +124,147 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
         </legend>
         {gridFormFieldsList.map((formField) => {
           return (
-            <fieldset key={formField.name} className="p-1.5 border border-gray-400">
+            <fieldset
+              key={formField.name}
+              className="p-1.5 border border-gray-400"
+            >
               <legend className="px-1 text-xs">
-              <label className="contents" htmlFor={formField.id}>
+                <label className="contents" htmlFor={formField.id}>
                   {formField.label}
-              </label>
+                </label>
               </legend>
               <input
                 {...formField}
+                // @ts-expect-error - Type mismatch due to dynamic field names, but it's safe in this context
                 value={gridConfig[formField.name]}
                 onChange={handleOnGridConfigChange}
                 className="outline-0 text-inherit w-full"
+                disabled={
+                  (formField.name === "cellHeight" &&
+                    gridConfig.cellHeightAsReference) ||
+                  (formField.name === "cellWidth" &&
+                    gridConfig.cellWidthAsReference)
+                }
               />
             </fieldset>
           );
         })}
-        {/*<input
-            type="submit"
-            value="Generate Grid"
-            className="self-end py-1 px-2  bg-white text-background text-md font-medium rounded-xs cursor-pointer"
-          />*/}
+        <details className="col-span-full p-1.5">
+          <summary className="cursor-pointer">Grid Frame & References</summary>
+          <fieldset className="p-1.5 border border-gray-400 flex items-center mt-1">
+            <legend className="px-1 text-xs flex items-center gap-1">
+              <input
+                type="checkbox"
+                id={GRID_CONFIG_FORM_FIELDS_NAMES.CELL_WIDTH_AS_REFERENCE}
+                name={GRID_CONFIG_FORM_FIELDS_NAMES.CELL_WIDTH_AS_REFERENCE}
+                checked={gridConfig.cellWidthAsReference}
+                onChange={handleOnReferenceToggle}
+              />
+              <label
+                className="contents"
+                htmlFor={GRID_CONFIG_FORM_FIELDS_NAMES.CELL_WIDTH_AS_REFERENCE}
+              >
+                Enable Frame Width As Reference
+              </label>
+            </legend>
+            <div className="flex items-center gap-2">
+              <fieldset className="p-1.5 border border-gray-400 ">
+                <legend className="px-1 text-xs">
+                  <label htmlFor={GRID_CONFIG_FORM_FIELDS_NAMES.FRAME_WIDTH}>
+                    Frame Width
+                  </label>
+                </legend>
+                <input
+                  id={GRID_CONFIG_FORM_FIELDS_NAMES.FRAME_WIDTH}
+                  name={GRID_CONFIG_FORM_FIELDS_NAMES.FRAME_WIDTH}
+                  type="number"
+                  className="outline-0 text-inherit w-full"
+                  value={gridConfig.frameWidth}
+                  disabled={!gridConfig.cellWidthAsReference}
+                  onChange={handleFrameDimensionsChange}
+                />
+              </fieldset>
+
+              <fieldset className="p-1.5 border border-gray-400 ">
+                <legend className="px-1 text-xs">
+                  <label
+                    htmlFor={
+                      GRID_CONFIG_FORM_FIELDS_NAMES.CELL_WIDTH_PERCENTAGE
+                    }
+                  >
+                    Cell width %
+                  </label>
+                </legend>
+                <input
+                  id={GRID_CONFIG_FORM_FIELDS_NAMES.CELL_WIDTH_PERCENTAGE}
+                  name={GRID_CONFIG_FORM_FIELDS_NAMES.CELL_WIDTH_PERCENTAGE}
+                  type="number"
+                  className="outline-0 text-inherit w-full"
+                  value={gridConfig.cellWidthPercentage}
+                  disabled={!gridConfig.cellWidthAsReference}
+                  onChange={handleFrameDimensionsChange}
+                />
+              </fieldset>
+            </div>
+          </fieldset>
+
+          <fieldset className="p-1.5 border border-gray-400 flex items-center mt-2">
+            <legend className="px-1 text-xs flex items-center gap-1">
+              <input
+                type="checkbox"
+                id={GRID_CONFIG_FORM_FIELDS_NAMES.CELL_HEIGHT_AS_REFERENCE}
+                name={GRID_CONFIG_FORM_FIELDS_NAMES.CELL_HEIGHT_AS_REFERENCE}
+                checked={gridConfig.cellHeightAsReference}
+                onChange={handleOnReferenceToggle}
+              />
+              <label
+                className="contents"
+                htmlFor={GRID_CONFIG_FORM_FIELDS_NAMES.CELL_HEIGHT_AS_REFERENCE}
+              >
+                Enable Frame Height As Reference
+              </label>
+            </legend>
+            <div className="flex items-center gap-2">
+              <fieldset className="p-1.5 border border-gray-400 ">
+                <legend className="px-1 text-xs">
+                  <label htmlFor={GRID_CONFIG_FORM_FIELDS_NAMES.FRAME_HEIGHT}>
+                    Frame Height
+                  </label>
+                </legend>
+                <input
+                  id={GRID_CONFIG_FORM_FIELDS_NAMES.FRAME_HEIGHT}
+                  name={GRID_CONFIG_FORM_FIELDS_NAMES.FRAME_HEIGHT}
+                  type="number"
+                  className="outline-0 text-inherit w-full"
+                  value={gridConfig.frameHeight}
+                  disabled={!gridConfig.cellHeightAsReference}
+                  onChange={handleFrameDimensionsChange}
+                />
+              </fieldset>
+
+              <fieldset className="p-1.5 border border-gray-400 ">
+                <legend className="px-1 text-xs">
+                  <label
+                    htmlFor={
+                      GRID_CONFIG_FORM_FIELDS_NAMES.CELL_HEIGHT_PERCENTAGE
+                    }
+                  >
+                    Cell height %
+                  </label>
+                </legend>
+                <input
+                  id={GRID_CONFIG_FORM_FIELDS_NAMES.CELL_HEIGHT_PERCENTAGE}
+                  name={GRID_CONFIG_FORM_FIELDS_NAMES.CELL_HEIGHT_PERCENTAGE}
+                  type="number"
+                  className="outline-0 text-inherit w-full"
+                  value={gridConfig.cellHeightPercentage}
+                  disabled={!gridConfig.cellHeightAsReference}
+                  onChange={handleFrameDimensionsChange}
+                />
+              </fieldset>
+            </div>
+          </fieldset>
+        </details>
       </fieldset>
     </form>
   );

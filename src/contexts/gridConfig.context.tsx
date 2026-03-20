@@ -2,16 +2,14 @@ import React from "react";
 
 import {
   GridConfig,
-  SetGridConfigAction,
+  GridConfigActions,
   useGridConfigReducer,
   initialGridConfigState,
 } from "@bento-box/reducer/gridConfig.reducer";
 
 export type GridConfigContextType = {
   gridConfig: GridConfig;
-  gridConfigActionDispatcher: React.ActionDispatch<
-    [action: SetGridConfigAction]
-  >;
+  gridConfigActionDispatcher: React.ActionDispatch<[action: GridConfigActions]>;
 };
 
 const GridConfigContext = React.createContext<GridConfigContextType>({

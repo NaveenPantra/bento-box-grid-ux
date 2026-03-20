@@ -7,18 +7,23 @@ export type GridConfig = {
   colGap: number;
   cellHeight: number;
   cellWidth: number;
+
+  cellHeightAsReference: boolean;
+  cellWidthAsReference: boolean;
+
+  frameWidth: number;
+  frameHeight: number;
+  cellWidthPercentage: number;
+  cellHeightPercentage: number;
 };
 
 export enum GridConfigActionsEnum {
-  Set = "SET",
+  Update = "UPDATE",
 }
 
-export type SetGridConfigAction = {
-  type: GridConfigActionsEnum.Set;
-  payload: {
-    fieldName: keyof GridConfig;
-    value: number;
-  };
+export type UpdateGridConfigAction = {
+  type: GridConfigActionsEnum.Update;
+  payload: Partial<GridConfig>;
 };
 
 export const initialGridConfigState: GridConfig = {
@@ -28,14 +33,24 @@ export const initialGridConfigState: GridConfig = {
   colGap: 10,
   cellHeight: 35,
   cellWidth: 70,
+
+  cellHeightAsReference: false,
+  cellWidthAsReference: false,
+
+  frameWidth: 400,
+  frameHeight: 900,
+  cellWidthPercentage: 30,
+  cellHeightPercentage: 20,
 };
 
-const gridConfigReducer = (state: GridConfig, action: SetGridConfigAction) => {
+export type GridConfigActions = UpdateGridConfigAction;
+
+const gridConfigReducer = (state: GridConfig, action: GridConfigActions) => {
   switch (action.type) {
-    case GridConfigActionsEnum.Set:
+    case GridConfigActionsEnum.Update:
       return {
         ...state,
-        [action.payload.fieldName]: action.payload.value,
+        ...action.payload,
       };
     default:
       return state;
