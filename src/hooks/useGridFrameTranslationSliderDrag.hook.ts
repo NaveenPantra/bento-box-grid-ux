@@ -40,6 +40,11 @@ const useTopSliderDrag = (
       maxWidthSlider: document.getElementById(DOM_IDS.GRID_MAX_WIDTH_SLIDER),
     };
 
+    const domSideEffectElements = {
+      widthText: document.getElementById(DOM_IDS.GRID_FRAME_WIDTH_TEXT),
+      heightText: document.getElementById(DOM_IDS.GRID_FRAME_HEIGHT_TEXT),
+    };
+
     const nodesCleanUp = () => {
       console.log("CLEAN useTopSliderDrag");
       slider = null;
@@ -51,6 +56,8 @@ const useTopSliderDrag = (
       otherSliders.leftSlider = null;
       otherSliders.maxHeightSlider = null;
       otherSliders.maxWidthSlider = null;
+      domSideEffectElements.widthText = null;
+      domSideEffectElements.heightText = null;
     };
 
     if (
@@ -106,6 +113,7 @@ const useTopSliderDrag = (
             // @ts-expect-error can be null but we are checking for it in the beginning of the function
             otherSliders,
           },
+          domSideEffectElements,
           lastSlidingContext,
         });
       });

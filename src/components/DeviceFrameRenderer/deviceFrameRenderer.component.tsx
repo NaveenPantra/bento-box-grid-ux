@@ -19,7 +19,7 @@ const DeviceFrameRenderer: React.FC<DeviceFrameRendererProps> = ({
     <>
       <div
         id={DOM_IDS.GRID_FRAME_TRANSLATE_CONTAINER}
-        className="w-full overflow-scroll"
+        className="w-full overflow-scroll relative"
         style={{
           // @ts-expect-error custom properties
           "--ty": `${gridFrameTranslationState.top ?? 0}px`,
@@ -42,6 +42,36 @@ const DeviceFrameRenderer: React.FC<DeviceFrameRendererProps> = ({
           className="absolute z-10 top-1/2 left-20 -translate-y-1/2 pointer-events-none max-h-[90%] object-contain"
         />
       )}
+
+      {!!generalGridVisualOptionsState.showRulers &&
+        (gridFrameTranslationState.width ||
+          gridFrameTranslationState.height) && (
+          <div className="absolute top-0 right-0 bg-white p-1 px-2 flex gap-1.5 text-xs z-20 text-background -translate-y-full -translate-x-4.5 ">
+            <p>
+              Width:{" "}
+              <span
+                id={DOM_IDS.GRID_FRAME_WIDTH_TEXT}
+                className="font-semibold"
+              >
+                {typeof gridFrameTranslationState.width === "string"
+                  ? gridFrameTranslationState.width
+                  : `${gridFrameTranslationState.width}px`}
+              </span>
+            </p>
+            <p>|</p>
+            <p>
+              Height:{" "}
+              <span
+                id={DOM_IDS.GRID_FRAME_HEIGHT_TEXT}
+                className="font-semibold"
+              >
+                {typeof gridFrameTranslationState.height === "string"
+                  ? gridFrameTranslationState.height
+                  : `${gridFrameTranslationState.height}px`}
+              </span>
+            </p>
+          </div>
+        )}
     </>
   );
 };

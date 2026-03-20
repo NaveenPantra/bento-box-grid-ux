@@ -18,13 +18,17 @@ export type GridFrameTranslationSliderMouseMoveHandlerParams = {
       maxWidthSlider: HTMLElement;
     };
   };
+  domSideEffectElements: {
+    widthText: HTMLElement | null;
+    heightText: HTMLElement | null;
+  };
   lastSlidingContext: Partial<GridFrameTranslation>;
 };
 
 export const gridFrameTopTranslationSliderMouseMoveHandler = (
   props: GridFrameTranslationSliderMouseMoveHandlerParams,
 ): Partial<GridFrameTranslation> => {
-  const { event, elements, lastSlidingContext } = props;
+  const { event, elements, lastSlidingContext, domSideEffectElements } = props;
 
   const { pageY } = event;
   const {
@@ -51,19 +55,23 @@ export const gridFrameTopTranslationSliderMouseMoveHandler = (
   requestAnimationFrame(() => {
     gridFrameTranslateContainer.style.setProperty("--ty", `${top}px`);
     gridFrameTranslateContainer.style.setProperty("--mh", `${maxheight}px`);
+
     //   gridFrameTranslateContainer.style.maxHeight = `${maxheight}px)`;
     sliderContainer.style.transform = `translateY(${top}px)`;
+
+    if (domSideEffectElements?.heightText)
+      domSideEffectElements.heightText.innerText = `${maxheight}px`;
   });
   return {
     top,
-    height: maxheight,
+    height: Number(maxheight),
   };
 };
 
 export const gridFrameMaxHeightSliderMouseMoveHandler = (
   props: GridFrameTranslationSliderMouseMoveHandlerParams,
 ): Partial<GridFrameTranslation> => {
-  const { event, elements, lastSlidingContext } = props;
+  const { event, elements, lastSlidingContext, domSideEffectElements } = props;
 
   const { pageY } = event;
   const {
@@ -100,19 +108,23 @@ export const gridFrameMaxHeightSliderMouseMoveHandler = (
 
   requestAnimationFrame(() => {
     sliderContainer.style.transform = `translateY(-${translateY}px)`;
-    if (maxHeight >= 100)
+    if (maxHeight >= 100) {
       gridFrameTranslateContainer.style.setProperty("--mh", `${maxHeight}px`);
+
+      if (domSideEffectElements?.heightText)
+        domSideEffectElements.heightText.innerText = `${maxHeight}px`;
+    }
   });
 
   return {
-    height: maxHeight,
+    height: Number(maxHeight),
   };
 };
 
 export const gridFrameLeftTranslationSliderMouseMoveHandler = (
   props: GridFrameTranslationSliderMouseMoveHandlerParams,
 ): Partial<GridFrameTranslation> => {
-  const { event, elements, lastSlidingContext } = props;
+  const { event, elements, lastSlidingContext, domSideEffectElements } = props;
 
   const { pageX } = event;
   const {
@@ -140,17 +152,19 @@ export const gridFrameLeftTranslationSliderMouseMoveHandler = (
     gridFrameTranslateContainer.style.setProperty("--tx", `${left}px`);
     gridFrameTranslateContainer.style.setProperty("--mw", `${maxWidth}px`);
     sliderContainer.style.transform = `translateX(-${left}px)`;
+    if (domSideEffectElements?.widthText)
+      domSideEffectElements.widthText.innerText = `${maxWidth}px`;
   });
   return {
     left,
-    width: maxWidth,
+    width: Number(maxWidth),
   };
 };
 
 export const gridFrameMaxWidthSliderMouseMoveHandler = (
   props: GridFrameTranslationSliderMouseMoveHandlerParams,
 ): Partial<GridFrameTranslation> => {
-  const { event, elements, lastSlidingContext } = props;
+  const { event, elements, lastSlidingContext, domSideEffectElements } = props;
 
   const { pageX } = event;
   const {
@@ -184,11 +198,14 @@ export const gridFrameMaxWidthSliderMouseMoveHandler = (
 
   requestAnimationFrame(() => {
     sliderContainer.style.transform = `translateX(${translateX}px)`;
-    if (maxWidth >= 100)
+    if (maxWidth >= 100) {
       gridFrameTranslateContainer.style.setProperty("--mw", `${maxWidth}px`);
+      if (domSideEffectElements?.widthText)
+        domSideEffectElements.widthText.innerText = `${maxWidth}px`;
+    }
   });
 
   return {
-    width: maxWidth,
+    width: Number(maxWidth),
   };
 };

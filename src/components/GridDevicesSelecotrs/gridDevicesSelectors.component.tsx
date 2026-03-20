@@ -35,6 +35,35 @@ const GridDevicesSelectors: React.FC<GridDevicesSelectorsProps> = () => {
   return (
     <>
       <button
+        className={btnClass(
+          !activeDevice && !generalGridVisualOptionsState.showRulers,
+        )}
+        title="Reset to web!!!"
+        onClick={() => setDevice(null)}
+      >
+        {/*@ts-expect-error custom element*/}
+        <ion-icon name="desktop-outline"></ion-icon>
+      </button>
+
+      <button
+        className={btnClass(generalGridVisualOptionsState.showRulers)}
+        title="Crop with rulers"
+        onClick={toggleRuler}
+      >
+        {/*@ts-expect-error custom element*/}
+        <ion-icon name="crop-outline"></ion-icon>
+      </button>
+
+      <span
+        className={
+          "h-full p-1.5 text-xs bg-white text-background border-l  border-black"
+        }
+      >
+        <strong>Frames </strong>
+        <em className="italic">(beta)</em>
+      </span>
+
+      <button
         className={btnClass(activeDevice?.name === DEVICES_CONFIG.IPHONE.name)}
         title="iPhone"
         onClick={() => setDevice(DEVICES_CONFIG.IPHONE)}
@@ -59,26 +88,6 @@ const GridDevicesSelectors: React.FC<GridDevicesSelectorsProps> = () => {
       >
         {/*@ts-expect-error custom element*/}
         <ion-icon name="tablet-landscape-outline"></ion-icon>
-      </button>
-
-      <button
-        className={btnClass(
-          !activeDevice && !generalGridVisualOptionsState.showRulers,
-        )}
-        title="Reset to web!!!"
-        onClick={() => setDevice(null)}
-      >
-        {/*@ts-expect-error custom element*/}
-        <ion-icon name="desktop-outline"></ion-icon>
-      </button>
-
-      <button
-        className={btnClass(generalGridVisualOptionsState.showRulers)}
-        title="Crop with rulers"
-        onClick={toggleRuler}
-      >
-        {/*@ts-expect-error custom element*/}
-        <ion-icon name="crop-outline"></ion-icon>
       </button>
     </>
   );

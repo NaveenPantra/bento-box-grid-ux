@@ -17,6 +17,9 @@ export const DOM_IDS = {
   GRID_MAX_WIDTH_SLIDER_CONTAINER: "grid-max-width-slider-container",
   GRID_MAX_WIDTH_SLIDER_LINE: "grid-max-width-slider-line",
   GRID_FRAME_TRANSLATE_CONTAINER: "grid-frame-translate-container",
+
+  GRID_FRAME_WIDTH_TEXT: "grid-frame-width-text",
+  GRID_FRAME_HEIGHT_TEXT: "grid-frame-height-text",
 } as const;
 
 export const DOM_ATTRIBUTES = {
