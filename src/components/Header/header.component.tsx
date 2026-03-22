@@ -19,7 +19,7 @@ const Header = () => {
 
             <div className="flex items-center gap-3">
               <Link
-                href="http://github.com/NaveenPantra/bento-box-grid-ux"
+                href="https://github.com/NaveenPantra/grid-designer"
                 target="__blank"
                 className="cursor-pointer"
               >
