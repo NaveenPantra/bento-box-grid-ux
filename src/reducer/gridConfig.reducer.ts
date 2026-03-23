@@ -27,19 +27,19 @@ export type UpdateGridConfigAction = {
 };
 
 export const initialGridConfigState: GridConfig = {
-  rows: 20,
-  cols: 20,
+  rows: 25,
+  cols: 23,
   rowGap: 10,
   colGap: 10,
   cellHeight: 35,
-  cellWidth: 70,
+  cellWidth: 64,
 
   cellHeightAsReference: false,
-  cellWidthAsReference: false,
+  cellWidthAsReference: true,
 
   frameWidth: 400,
   frameHeight: 900,
-  cellWidthPercentage: 30,
+  cellWidthPercentage: 16,
   cellHeightPercentage: 20,
 };
 
