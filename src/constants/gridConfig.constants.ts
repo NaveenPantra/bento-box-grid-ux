@@ -17,4 +17,9 @@ export const GRID_CONFIG_FORM_FIELDS_NAMES: {
   FRAME_HEIGHT: "frameHeight",
   CELL_WIDTH_PERCENTAGE: "cellWidthPercentage",
   CELL_HEIGHT_PERCENTAGE: "cellHeightPercentage",
+
+  CELL_WIDTH_PERCENTAGE_WITH_FRAME_AND_COLS:
+    "cellWidthPercentageWithFrameAndCols",
+  CELL_HEIGHT_PERCENTAGE_WITH_FRAME_AND_ROWS:
+    "cellHeightPercentageWithFrameAndRows",
 };

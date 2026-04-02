@@ -141,9 +141,11 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
                 className="outline-0 text-inherit w-full"
                 disabled={
                   (formField.name === "cellHeight" &&
-                    gridConfig.cellHeightAsReference) ||
+                    (gridConfig.cellHeightAsReference ||
+                      gridConfig.cellHeightPercentageWithFrameAndRows)) ||
                   (formField.name === "cellWidth" &&
-                    gridConfig.cellWidthAsReference)
+                    (gridConfig.cellWidthAsReference ||
+                      gridConfig.cellWidthPercentageWithFrameAndCols))
                 }
               />
             </fieldset>
@@ -151,7 +153,7 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
         })}
         <details className="col-span-full p-1.5">
           <summary className="cursor-pointer">Grid Frame & References</summary>
-          <fieldset className="p-1.5 border border-gray-400 flex items-center mt-1">
+          <fieldset className="p-1.5 border border-gray-400 flex flex-col gap-2 items-center mt-1">
             <legend className="px-1 text-xs flex items-center gap-1">
               <input
                 type="checkbox"
@@ -167,6 +169,7 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
                 Enable Frame Width As Reference
               </label>
             </legend>
+
             <div className="flex items-center gap-2">
               <fieldset className="p-1.5 border border-gray-400 ">
                 <legend className="px-1 text-xs">
@@ -201,14 +204,40 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
                   type="number"
                   className="outline-0 text-inherit w-full"
                   value={gridConfig.cellWidthPercentage}
-                  disabled={!gridConfig.cellWidthAsReference}
+                  disabled={
+                    !gridConfig.cellWidthAsReference ||
+                    gridConfig.cellWidthPercentageWithFrameAndCols
+                  }
                   onChange={handleFrameDimensionsChange}
                 />
               </fieldset>
             </div>
+
+            <div className="text-xs self-start flex items-center">
+              <input
+                type="checkbox"
+                id={
+                  GRID_CONFIG_FORM_FIELDS_NAMES.CELL_WIDTH_PERCENTAGE_WITH_FRAME_AND_COLS
+                }
+                name={
+                  GRID_CONFIG_FORM_FIELDS_NAMES.CELL_WIDTH_PERCENTAGE_WITH_FRAME_AND_COLS
+                }
+                checked={gridConfig.cellWidthPercentageWithFrameAndCols}
+                onChange={handleOnReferenceToggle}
+                className="mr-1"
+              />
+              <label
+                className="contents"
+                htmlFor={
+                  GRID_CONFIG_FORM_FIELDS_NAMES.CELL_WIDTH_PERCENTAGE_WITH_FRAME_AND_COLS
+                }
+              >
+                Calculate Cell Width % with Frame and Columns
+              </label>
+            </div>
           </fieldset>
 
-          <fieldset className="p-1.5 border border-gray-400 flex items-center mt-2">
+          <fieldset className="p-1.5 border border-gray-400 flex flex-col gap-2 items-center mt-2">
             <legend className="px-1 text-xs flex items-center gap-1">
               <input
                 type="checkbox"
@@ -237,7 +266,10 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
                   type="number"
                   className="outline-0 text-inherit w-full"
                   value={gridConfig.frameHeight}
-                  disabled={!gridConfig.cellHeightAsReference}
+                  disabled={
+                    !gridConfig.cellHeightAsReference ||
+                    gridConfig.cellHeightPercentageWithFrameAndRows
+                  }
                   onChange={handleFrameDimensionsChange}
                 />
               </fieldset>
@@ -262,6 +294,29 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
                   onChange={handleFrameDimensionsChange}
                 />
               </fieldset>
+            </div>
+
+            <div className="text-xs self-start flex items-center">
+              <input
+                type="checkbox"
+                id={
+                  GRID_CONFIG_FORM_FIELDS_NAMES.CELL_HEIGHT_PERCENTAGE_WITH_FRAME_AND_ROWS
+                }
+                name={
+                  GRID_CONFIG_FORM_FIELDS_NAMES.CELL_HEIGHT_PERCENTAGE_WITH_FRAME_AND_ROWS
+                }
+                checked={gridConfig.cellHeightPercentageWithFrameAndRows}
+                onChange={handleOnReferenceToggle}
+                className="mr-1"
+              />
+              <label
+                className="contents"
+                htmlFor={
+                  GRID_CONFIG_FORM_FIELDS_NAMES.CELL_HEIGHT_PERCENTAGE_WITH_FRAME_AND_ROWS
+                }
+              >
+                Calculate Cell Height % with Frame and Rows
+              </label>
             </div>
           </fieldset>
         </details>

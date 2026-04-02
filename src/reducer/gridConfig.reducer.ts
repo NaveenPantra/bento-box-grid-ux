@@ -1,3 +1,4 @@
+import { updateGridConfigPayloadForCellDimensionsByFrameAndColsAndRows } from "@bento-box/utils/gridConfig.utils";
 import React from "react";
 
 export type GridConfig = {
@@ -15,6 +16,9 @@ export type GridConfig = {
   frameHeight: number;
   cellWidthPercentage: number;
   cellHeightPercentage: number;
+
+  cellWidthPercentageWithFrameAndCols: boolean;
+  cellHeightPercentageWithFrameAndRows: boolean;
 };
 
 export enum GridConfigActionsEnum {
@@ -41,6 +45,9 @@ export const initialGridConfigState: GridConfig = {
   frameHeight: 900,
   cellWidthPercentage: 16,
   cellHeightPercentage: 20,
+
+  cellWidthPercentageWithFrameAndCols: false,
+  cellHeightPercentageWithFrameAndRows: false,
 };
 
 export type GridConfigActions = UpdateGridConfigAction;
@@ -48,9 +55,14 @@ export type GridConfigActions = UpdateGridConfigAction;
 const gridConfigReducer = (state: GridConfig, action: GridConfigActions) => {
   switch (action.type) {
     case GridConfigActionsEnum.Update:
+      const updatedGridConfig =
+        updateGridConfigPayloadForCellDimensionsByFrameAndColsAndRows({
+          ...state,
+          ...action.payload,
+        });
       return {
         ...state,
-        ...action.payload,
+        ...updatedGridConfig,
       };
     default:
       return state;
