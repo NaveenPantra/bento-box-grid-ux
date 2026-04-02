@@ -48,8 +48,11 @@ export const updateGridConfigPayloadForCellDimensionsByFrameAndColsAndRows = (
         updatedGridConfig.cols,
     );
 
-    updatedGridConfig.cellWidthPercentage = Math.round(
-      (updatedGridConfig.cellWidth / updatedGridConfig.frameWidth) * 100,
+    updatedGridConfig.cellWidthPercentage = Number(
+      (
+        (updatedGridConfig.cellWidth / updatedGridConfig.frameWidth) *
+        100
+      ).toFixed(2),
     );
   }
 
@@ -59,8 +62,11 @@ export const updateGridConfigPayloadForCellDimensionsByFrameAndColsAndRows = (
         updatedGridConfig.rowGap * (updatedGridConfig.rows - 1)) /
         updatedGridConfig.rows,
     );
-    updatedGridConfig.cellHeightPercentage = Math.round(
-      (updatedGridConfig.cellHeight / updatedGridConfig.frameHeight) * 100,
+    updatedGridConfig.cellHeightPercentage = Number(
+      (
+        (updatedGridConfig.cellHeight / updatedGridConfig.frameHeight) *
+        100
+      ).toFixed(2),
     );
   }
 
