@@ -225,6 +225,7 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
                 checked={gridConfig.cellWidthPercentageWithFrameAndCols}
                 onChange={handleOnReferenceToggle}
                 className="mr-1"
+                disabled={!gridConfig.cellWidthAsReference}
               />
               <label
                 className="contents"
@@ -266,10 +267,7 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
                   type="number"
                   className="outline-0 text-inherit w-full"
                   value={gridConfig.frameHeight}
-                  disabled={
-                    !gridConfig.cellHeightAsReference ||
-                    gridConfig.cellHeightPercentageWithFrameAndRows
-                  }
+                  disabled={!gridConfig.cellHeightAsReference}
                   onChange={handleFrameDimensionsChange}
                 />
               </fieldset>
@@ -290,7 +288,10 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
                   type="number"
                   className="outline-0 text-inherit w-full"
                   value={gridConfig.cellHeightPercentage}
-                  disabled={!gridConfig.cellHeightAsReference}
+                  disabled={
+                    !gridConfig.cellHeightAsReference ||
+                    gridConfig.cellHeightPercentageWithFrameAndRows
+                  }
                   onChange={handleFrameDimensionsChange}
                 />
               </fieldset>
@@ -308,6 +309,7 @@ const GridConfigForm: React.FC<GridConfigFormProps> = () => {
                 checked={gridConfig.cellHeightPercentageWithFrameAndRows}
                 onChange={handleOnReferenceToggle}
                 className="mr-1"
+                disabled={!gridConfig.cellHeightAsReference}
               />
               <label
                 className="contents"

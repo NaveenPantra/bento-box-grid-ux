@@ -27,21 +27,25 @@ export const updateGridConfigPayloadForCellDimensionsByFrameAndColsAndRows = (
 ) => {
   const updatedGridConfig = { ...gridConfig };
 
-  if (gridConfig.cellWidthAsReference) {
+  if (updatedGridConfig.cellWidthAsReference) {
     updatedGridConfig.cellWidth = Math.round(
       (updatedGridConfig.frameWidth * updatedGridConfig.cellWidthPercentage) /
         100,
     );
+  } else {
+    updatedGridConfig.cellWidthPercentageWithFrameAndCols = false;
   }
 
-  if (gridConfig.cellHeightAsReference) {
+  if (updatedGridConfig.cellHeightAsReference) {
     updatedGridConfig.cellHeight = Math.round(
       (updatedGridConfig.frameHeight * updatedGridConfig.cellHeightPercentage) /
         100,
     );
+  } else {
+    updatedGridConfig.cellHeightPercentageWithFrameAndRows = false;
   }
 
-  if (gridConfig.cellWidthPercentageWithFrameAndCols) {
+  if (updatedGridConfig.cellWidthPercentageWithFrameAndCols) {
     updatedGridConfig.cellWidth = Math.round(
       (updatedGridConfig.frameWidth -
         updatedGridConfig.colGap * (updatedGridConfig.cols - 1)) /
