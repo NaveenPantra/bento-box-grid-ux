@@ -10,60 +10,6 @@ export type GridItem = {
   colSpan: number;
 };
 
-export enum GridItemFieldNames {
-  Name = "name",
-  Row = "row",
-  Col = "col",
-  RowSpan = "rowSpan",
-  ColSpan = "colSpan",
-  Color = "color",
-}
-
-export enum GridItemErrorType {
-  ConflictingZone = "CONFLICTING_ZONE",
-  InvalidPosition = "INVALID_POSITION",
-  OutOfBounds = "OUT_OF_BOUNDS",
-}
-
-// contemplating b/w list of id and map to grid item
-// for better render pref but this will do for now - POC
-export type GridItemsReducerState = {
-  gridItems: GridItem[];
-};
-
-export enum GridItemActionTypesEnum {
-  Insert = "INSERT",
-  Delete = "DELETE",
-  Update = "UPDATE",
-}
-
-export type GridItemInsertAction = {
-  type: GridItemActionTypesEnum.Insert;
-  payload: {
-    data: GridItem;
-  };
-};
-
-export type GridItemDeleteAction = {
-  type: GridItemActionTypesEnum.Delete;
-  payload: {
-    id: string;
-  };
-};
-
-export type GridItemUpdateAction = {
-  type: GridItemActionTypesEnum.Update;
-  payload: {
-    id: string;
-    data: Partial<GridItem>;
-  };
-};
-
-export type GridItemsActions =
-  | GridItemInsertAction
-  | GridItemDeleteAction
-  | GridItemUpdateAction;
-
 export const initialGridItemsReducerState: GridItemsReducerState = {
   gridItems: [
     {
@@ -222,6 +168,67 @@ export const initialGridItemsReducerState: GridItemsReducerState = {
   ],
 };
 
+export enum GridItemFieldNames {
+  Name = "name",
+  Row = "row",
+  Col = "col",
+  RowSpan = "rowSpan",
+  ColSpan = "colSpan",
+  Color = "color",
+}
+
+export enum GridItemErrorType {
+  ConflictingZone = "CONFLICTING_ZONE",
+  InvalidPosition = "INVALID_POSITION",
+  OutOfBounds = "OUT_OF_BOUNDS",
+}
+
+// contemplating b/w list of id and map to grid item
+// for better render pref but this will do for now - POC
+export type GridItemsReducerState = {
+  gridItems: GridItem[];
+};
+
+export enum GridItemActionTypesEnum {
+  Insert = "INSERT",
+  Delete = "DELETE",
+  Update = "UPDATE",
+  Set = "SET",
+}
+
+export type GridItemInsertAction = {
+  type: GridItemActionTypesEnum.Insert;
+  payload: {
+    data: GridItem;
+  };
+};
+
+export type GridItemDeleteAction = {
+  type: GridItemActionTypesEnum.Delete;
+  payload: {
+    id: string;
+  };
+};
+
+export type GridItemUpdateAction = {
+  type: GridItemActionTypesEnum.Update;
+  payload: {
+    id: string;
+    data: Partial<GridItem>;
+  };
+};
+
+export type GridItemSetAction = {
+  type: GridItemActionTypesEnum.Set;
+  payload: GridItem[];
+};
+
+export type GridItemsActions =
+  | GridItemInsertAction
+  | GridItemDeleteAction
+  | GridItemUpdateAction
+  | GridItemSetAction;
+
 const gridItemsReducer = (
   state: GridItemsReducerState = initialGridItemsReducerState,
   action: GridItemsActions,
@@ -248,6 +255,12 @@ const gridItemsReducer = (
         gridItems: state.gridItems.map((item) =>
           item.id === id ? { ...item, ...data } : item,
         ),
+      };
+    }
+    case GridItemActionTypesEnum.Set: {
+      const { payload } = action;
+      return {
+        gridItems: JSON.parse(JSON.stringify(payload)),
       };
     }
     default:

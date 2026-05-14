@@ -1,0 +1,101 @@
+{
+  "gridConfig": {
+    "rows": 12,
+    "cols": 17,
+    "rowGap": 10,
+    "colGap": 10,
+    "cellHeight": 46,
+    "cellWidth": 72,
+    "cellHeightAsReference": false,
+    "cellWidthAsReference": true,
+    "frameWidth": 1200,
+    "frameHeight": 900,
+    "cellWidthPercentage": 6,
+    "cellHeightPercentage": 20,
+    "cellWidthPercentageWithFrameAndCols": false,
+    "cellHeightPercentageWithFrameAndRows": false
+  },
+  "gridItems": [
+    {
+      "id": "0aa37280-c67e-45ec-8225-371e9ff6d3a4",
+      "name": "[web] Next | Recent | current Match ",
+      "row": 0,
+      "col": 0,
+      "rowSpan": 6,
+      "colSpan": 8,
+      "color": "#d400ff"
+    },
+    {
+      "id": "a5855684-308e-4d7b-9df7-0198e70722a0",
+      "name": "[web] AI insight",
+      "row": 6,
+      "col": 0,
+      "rowSpan": 3,
+      "colSpan": 3,
+      "color": "#00ffd5"
+    },
+    {
+      "id": "ba884ffb-7037-4467-9b03-2a698dce23df",
+      "name": "[web] prev games",
+      "row": 6,
+      "col": 3,
+      "rowSpan": 3,
+      "colSpan": 5,
+      "color": "#3d478f"
+    },
+    {
+      "id": "f46de6b0-3def-4018-b543-b586aec32078",
+      "name": "[web] Group | Bracket",
+      "row": 9,
+      "col": 0,
+      "rowSpan": 3,
+      "colSpan": 5,
+      "color": "#3692ba"
+    },
+    {
+      "id": "0c5e23bf-3b12-4fa1-9085-d4e32eb72f65",
+      "name": "[web] playlist",
+      "row": 9,
+      "col": 5,
+      "rowSpan": 3,
+      "colSpan": 3,
+      "color": "#3be8bd"
+    },
+    {
+      "id": "4dc0ca9d-ef5f-4f28-b495-6d748c96ecdf",
+      "name": "[web] points table | game stats",
+      "row": 0,
+      "col": 8,
+      "rowSpan": 9,
+      "colSpan": 6,
+      "color": "#00ff04"
+    },
+    {
+      "id": "984a549a-6db3-4d61-971f-5cb894b8ceec",
+      "name": "[web] playlist | momentun | goal matrix | stats",
+      "row": 9,
+      "col": 12,
+      "rowSpan": 3,
+      "colSpan": 5,
+      "color": "#ffea00"
+    },
+    {
+      "id": "e913ae4a-bad4-4d31-a499-98a6bab4fa2b",
+      "name": "[web] power rank",
+      "row": 9,
+      "col": 8,
+      "rowSpan": 3,
+      "colSpan": 4,
+      "color": "#00fffb"
+    },
+    {
+      "id": "5f709d33-07bc-4fd7-8be7-9713b2e70d07",
+      "name": "[web] hero spotlight",
+      "row": 0,
+      "col": 14,
+      "rowSpan": 9,
+      "colSpan": 3,
+      "color": "#9900ff"
+    }
+  ]
+}

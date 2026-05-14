@@ -14,6 +14,7 @@ import GridDevicesSelectors from "../GridDevicesSelecotrs/gridDevicesSelectors.c
 import { useDebouncedGeneralGridVisualOptionsContext } from "@bento-box/hooks/useDebouncedGeneralGridVisualOptionsContext.hook";
 import { useDebouncedGridFrameTranslationContext } from "@bento-box/hooks/useDebouncedGridFrameTrnslationContext.hook";
 import { GridFrameTranslationActionsEnum } from "@bento-box/reducer/gridFrameTranslation.reducer";
+import GridConfigPrefixes from "../GridConfigPrefixes/GridConfigPrefixes.component";
 
 export type GridRendererProps = {
   children?: React.ReactNode;
@@ -50,11 +51,16 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
       id={DOM_IDS.GRID_CONTAINER_HOLDER}
       className="grid p-[20px] flex-1 border border-gray-50 h-full w-full relative"
     >
-      <legend className="z-1 px-1 bg-white text-background flex gap-2 items-center justify-center">
-        <span className="font-semibold">Grid</span>
-        <div className="flex items-center justify-center">
-          <GridStateDownloader />
-          <GridDevicesSelectors />
+      <legend className="z-1 flex">
+        <div className="px-1 bg-white text-background flex gap-2 items-center justify-center">
+          <span className="font-semibold">Grid</span>
+          <div className="flex items-center justify-center">
+            <GridStateDownloader />
+            <GridDevicesSelectors />
+          </div>
+          <div className="border-l-4 border-black px-1 h-full">
+            <GridConfigPrefixes />
+          </div>
         </div>
       </legend>
 

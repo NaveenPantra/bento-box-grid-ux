@@ -1,0 +1,92 @@
+{
+  "gridConfig": {
+    "rows": 17,
+    "cols": 17,
+    "rowGap": 10,
+    "colGap": 10,
+    "cellHeight": 35,
+    "cellWidth": 72,
+    "cellHeightAsReference": false,
+    "cellWidthAsReference": true,
+    "frameWidth": 1200,
+    "frameHeight": 900,
+    "cellWidthPercentage": 6,
+    "cellHeightPercentage": 20,
+    "cellWidthPercentageWithFrameAndCols": false,
+    "cellHeightPercentageWithFrameAndRows": false
+  },
+  "gridItems": [
+    {
+      "id": "47e61fce-6402-480b-ade4-4d10c815c948",
+      "name": "[m-app] Match | event chip",
+      "row": 0,
+      "col": 3,
+      "rowSpan": 12,
+      "colSpan": 11,
+      "color": "#002aff"
+    },
+    {
+      "id": "3fd13439-7d9f-4814-b7a7-cef954dc15da",
+      "name": "[m-app] stats",
+      "row": 11,
+      "col": 0,
+      "rowSpan": 6,
+      "colSpan": 3,
+      "color": "#ff751a"
+    },
+    {
+      "id": "2722cdcd-3832-4a32-a631-0e6ba04f9562",
+      "name": "[m-app] stats",
+      "row": 0,
+      "col": 0,
+      "rowSpan": 5,
+      "colSpan": 3,
+      "color": "#c800ff"
+    },
+    {
+      "id": "09c71cc0-e9bb-408c-ae65-2b22625bf47f",
+      "name": "[m-app] ai",
+      "row": 5,
+      "col": 0,
+      "rowSpan": 6,
+      "colSpan": 3,
+      "color": "#eeff00"
+    },
+    {
+      "id": "578b243a-3876-48d8-a431-92ba72f8b534",
+      "name": "[m-app] playlist",
+      "row": 12,
+      "col": 3,
+      "rowSpan": 5,
+      "colSpan": 5,
+      "color": "#00ffe1"
+    },
+    {
+      "id": "d5e6feef-7713-4956-a1d2-01e804d63199",
+      "name": "[m-app] video",
+      "row": 12,
+      "col": 8,
+      "rowSpan": 5,
+      "colSpan": 9,
+      "color": "#04ff00"
+    },
+    {
+      "id": "1ac9b7ce-21dd-4db2-9a22-a7225bed3ce5",
+      "name": "[m-app] matrix",
+      "row": 0,
+      "col": 14,
+      "rowSpan": 7,
+      "colSpan": 3,
+      "color": "#00d5ff"
+    },
+    {
+      "id": "4a7291eb-52c1-4e6e-bda4-5c73bacc89fa",
+      "name": "[m-app] bracket",
+      "row": 7,
+      "col": 14,
+      "rowSpan": 5,
+      "colSpan": 3,
+      "color": "#ff24a4"
+    }
+  ]
+}

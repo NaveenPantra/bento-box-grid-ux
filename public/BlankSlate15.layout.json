@@ -1,0 +1,19 @@
+{
+  "gridConfig": {
+    "rows": 13,
+    "cols": 20,
+    "rowGap": 10,
+    "colGap": 10,
+    "cellHeight": 40,
+    "cellWidth": 60,
+    "cellHeightAsReference": false,
+    "cellWidthAsReference": false,
+    "frameWidth": 900,
+    "frameHeight": 900,
+    "cellWidthPercentage": 20,
+    "cellHeightPercentage": 20,
+    "cellWidthPercentageWithFrameAndCols": false,
+    "cellHeightPercentageWithFrameAndRows": false
+  },
+  "gridItems": []
+}

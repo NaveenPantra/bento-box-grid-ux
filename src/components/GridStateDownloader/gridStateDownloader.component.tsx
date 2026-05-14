@@ -15,12 +15,16 @@ export const GridStateDownloader = () => {
 
   const handleCopyToClipboard = React.useCallback(() => {
     // const contentType = "application/json";
-    const data = JSON.stringify({
-      grid: {
-        gridConfig,
-        gridItems,
+    const data = JSON.stringify(
+      {
+        grid: {
+          gridConfig,
+          gridItems,
+        },
       },
-    });
+      null,
+      2,
+    );
     const clipboardData = {
       "text/plain": data,
     };

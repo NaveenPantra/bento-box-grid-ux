@@ -21,15 +21,6 @@ export type GridConfig = {
   cellHeightPercentageWithFrameAndRows: boolean;
 };
 
-export enum GridConfigActionsEnum {
-  Update = "UPDATE",
-}
-
-export type UpdateGridConfigAction = {
-  type: GridConfigActionsEnum.Update;
-  payload: Partial<GridConfig>;
-};
-
 export const initialGridConfigState: GridConfig = {
   rows: 25,
   cols: 23,
@@ -50,11 +41,26 @@ export const initialGridConfigState: GridConfig = {
   cellHeightPercentageWithFrameAndRows: false,
 };
 
-export type GridConfigActions = UpdateGridConfigAction;
+export enum GridConfigActionsEnum {
+  Update = "UPDATE",
+  Set = "SET",
+}
+
+export type UpdateGridConfigAction = {
+  type: GridConfigActionsEnum.Update;
+  payload: Partial<GridConfig>;
+};
+
+export type SetGridConfigAction = {
+  type: GridConfigActionsEnum.Set;
+  payload: GridConfig;
+};
+
+export type GridConfigActions = UpdateGridConfigAction | SetGridConfigAction;
 
 const gridConfigReducer = (state: GridConfig, action: GridConfigActions) => {
   switch (action.type) {
-    case GridConfigActionsEnum.Update:
+    case GridConfigActionsEnum.Update: {
       const updatedGridConfig =
         updateGridConfigPayloadForCellDimensionsByFrameAndColsAndRows({
           ...state,
@@ -64,6 +70,10 @@ const gridConfigReducer = (state: GridConfig, action: GridConfigActions) => {
         ...state,
         ...updatedGridConfig,
       };
+    }
+    case GridConfigActionsEnum.Set: {
+      return JSON.parse(JSON.stringify(action.payload));
+    }
     default:
       return state;
   }

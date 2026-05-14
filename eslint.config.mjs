@@ -7,6 +7,9 @@ const eslintConfig = defineConfig([
   ...nextTs,
 
   // Override default ignores of eslint-config-next.
+  {
+    "@typescript-eslint/no-empty-object-type": "off",
+  },
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",

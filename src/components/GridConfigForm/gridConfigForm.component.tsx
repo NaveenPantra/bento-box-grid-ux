@@ -29,10 +29,10 @@ const gridFormFieldsList: ({
   },
   {
     id: crypto.randomUUID(),
-    name: "cols",
-    label: "Grid Columns",
+    name: "cellHeight",
+    label: "Row Height",
     type: "number",
-    min: 1,
+    min: 24,
   },
   {
     id: crypto.randomUUID(),
@@ -43,24 +43,24 @@ const gridFormFieldsList: ({
   },
   {
     id: crypto.randomUUID(),
-    name: "colGap",
-    label: "Column Gap",
+    name: "cols",
+    label: "Grid Columns",
     type: "number",
     min: 1,
   },
   {
     id: crypto.randomUUID(),
-    name: "cellHeight",
-    label: "Cell Height",
+    name: "cellWidth",
+    label: "Column Width",
     type: "number",
     min: 24,
   },
   {
     id: crypto.randomUUID(),
-    name: "cellWidth",
-    label: "Cell Width",
+    name: "colGap",
+    label: "Column Gap",
     type: "number",
-    min: 24,
+    min: 1,
   },
 ];
 
