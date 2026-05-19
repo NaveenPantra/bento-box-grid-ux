@@ -260,7 +260,7 @@ const gridItemsReducer = (
     case GridItemActionTypesEnum.Set: {
       const { payload } = action;
       return {
-        gridItems: JSON.parse(JSON.stringify(payload)),
+        gridItems: structuredClone(payload),
       };
     }
     default:

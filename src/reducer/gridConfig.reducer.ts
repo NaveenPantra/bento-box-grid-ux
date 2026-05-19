@@ -72,7 +72,7 @@ const gridConfigReducer = (state: GridConfig, action: GridConfigActions) => {
       };
     }
     case GridConfigActionsEnum.Set: {
-      return JSON.parse(JSON.stringify(action.payload));
+      return structuredClone(action.payload);
     }
     default:
       return state;
