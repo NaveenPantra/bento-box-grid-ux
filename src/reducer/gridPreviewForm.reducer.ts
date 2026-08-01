@@ -32,10 +32,7 @@ export type ResetAction = {
 };
 
 export type GridPreviewFormActions =
-  | UpdateFieldAction
-  | ValidateFormAction
-  | SetStateAction
-  | ResetAction;
+  UpdateFieldAction | ValidateFormAction | SetStateAction | ResetAction;
 
 const gridPreviewFormReducer = (
   state: GridPreviewFormState = INITIAL_GRID_PREVIEW_FORM_STATE,

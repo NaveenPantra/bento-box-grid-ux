@@ -26,7 +26,7 @@ const GridPreviewRenderer: React.FC = () => {
 
   return (
     <div
-      className="relative border border-gray-300 margin-auto"
+      className="relative border border-gray-300 margin-auto overflow-scroll box-content"
       style={{
         width: frameWidth,
         height: frameHeight || "auto",

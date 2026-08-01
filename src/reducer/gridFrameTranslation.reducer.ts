@@ -20,15 +20,14 @@ export enum GridFrameTranslationActionsEnum {
 
 export type GridFrameTranslationSetAction = {
   type: GridFrameTranslationActionsEnum.Set;
-  payload: Partial<GridFrameTranslation>
+  payload: Partial<GridFrameTranslation>;
 };
 
-
-export type GridFrameTranslationActions = GridFrameTranslationSetAction
+export type GridFrameTranslationActions = GridFrameTranslationSetAction;
 
 const gridTranslationReducer = (
   state: GridFrameTranslation = initialGridTranslation,
-  action: GridFrameTranslationActions
+  action: GridFrameTranslationActions,
 ) => {
   switch (action.type) {
     case GridFrameTranslationActionsEnum.Set:
@@ -41,6 +40,8 @@ const gridTranslationReducer = (
   }
 };
 
-export const useGridTranslationReducer = (initialTranslationState: GridFrameTranslation = initialGridTranslation) => {
+export const useGridTranslationReducer = (
+  initialTranslationState: GridFrameTranslation = initialGridTranslation,
+) => {
   return React.useReducer(gridTranslationReducer, initialTranslationState);
 };

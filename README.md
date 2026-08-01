@@ -4,8 +4,8 @@ URL: https://grid-designer.vercel.app/
 
 - A simple project to desing custom 2d grid layouts and generate grid state JSON and render on different platforms.
 
-
 ## Stack
+
 1. Next.js
 2. Tailwind CSS
 3. Bun ([bun.sh](https://bun.sh))

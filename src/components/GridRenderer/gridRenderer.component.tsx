@@ -2,13 +2,14 @@
 
 import React from "react";
 
-// @ts-expect-error -- Side-effect CSS import is resolved by the bundler
+// @ts-ignore
 import "./gridRenderer.styles.css";
 
 import GridItemBox from "@bento-box/components/GridRenderer/GridItem/gridItemBox.component";
 import { useDebouncedGridStateContexts } from "@bento-box/hooks/useDebouncedGridStateContexts.hook";
 import { DOM_IDS, Z_INDEXES } from "@bento-box/constants/dom.constants";
 import { GridStateDownloader } from "../GridStateDownloader/gridStateDownloader.component";
+import { GridPreviewLink } from "../GridPreviewLink/gridPreviewLink.component";
 import DeviceFrameRenderer from "../DeviceFrameRenderer/deviceFrameRenderer.component";
 import GridRenderStartPointSliders from "../GridRenderTopAndLeftPointSliders/gridRenderTopPointSlider.component";
 import GridDevicesSelectors from "../GridDevicesSelecotrs/gridDevicesSelectors.component";
@@ -27,15 +28,15 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
       gridItemsState: { gridItems },
     },
     gridValidationResult,
-  } = useDebouncedGridStateContexts(500);
+  } = useDebouncedGridStateContexts(300);
 
   const { generalGridVisualOptionsState } =
-    useDebouncedGeneralGridVisualOptionsContext();
+    useDebouncedGeneralGridVisualOptionsContext(300);
   const { gridFrameTranslationActionDispatcher } =
-    useDebouncedGridFrameTranslationContext();
+    useDebouncedGridFrameTranslationContext(300);
 
   React.useEffect(() => {
-    if (!generalGridVisualOptionsState.showRulers) {
+    if (generalGridVisualOptionsState.showRulers) {
       gridFrameTranslationActionDispatcher({
         type: GridFrameTranslationActionsEnum.Set,
         payload: { left: 0, top: 0, height: "100%", width: "100%" },
@@ -57,6 +58,7 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
           <span className="font-semibold">Grid</span>
           <div className="flex items-center justify-center">
             <GridStateDownloader />
+            <GridPreviewLink />
             <GridDevicesSelectors />
           </div>
           <div className="border-l-4 border-black px-1 h-full">

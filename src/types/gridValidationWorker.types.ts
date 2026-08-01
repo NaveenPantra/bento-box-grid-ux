@@ -32,5 +32,4 @@ export interface GridValidationWorkerResultAction {
 }
 
 export type GridValidationWorkerAction =
-  | GridValidationWorkerValidateAction
-  | GridValidationWorkerResultAction;
+  GridValidationWorkerValidateAction | GridValidationWorkerResultAction;

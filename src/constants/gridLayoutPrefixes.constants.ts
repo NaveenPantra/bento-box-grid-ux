@@ -9,9 +9,9 @@ import { GridConfig } from "@bento-box/reducer/gridConfig.reducer";
 import { GridItem } from "@bento-box/reducer/gridItems.reducer";
 
 export const gridPrefixesLables: Record<GridPrefixes, string> = {
-  [GridPrefixes.FifaMobile]: "Fifa Mobile",
-  [GridPrefixes.FifaDesktop]: "Fifa Desktop",
-  [GridPrefixes.NewsDesktop]: "News Desktop",
+  [GridPrefixes.FifaMobile]: "Fifa Mobile (7*20 grid on 400*300)",
+  [GridPrefixes.FifaDesktop]: "Fifa Desktop (24*24 grid on 1648*672)",
+  [GridPrefixes.NewsDesktop]: "News Desktop (19*23 grid on 1200*900)",
   [GridPrefixes.BlankSlate15]: "Blank Slate (15 * 15 grid)",
 };
 

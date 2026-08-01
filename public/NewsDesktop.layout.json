@@ -1,28 +1,28 @@
 {
   "gridConfig": {
-    "rows": 17,
-    "cols": 17,
+    "rows": 19,
+    "cols": 23,
     "rowGap": 10,
     "colGap": 10,
-    "cellHeight": 35,
-    "cellWidth": 72,
-    "cellHeightAsReference": false,
+    "cellHeight": 38,
+    "cellWidth": 43,
+    "cellHeightAsReference": true,
     "cellWidthAsReference": true,
     "frameWidth": 1200,
     "frameHeight": 900,
-    "cellWidthPercentage": 6,
-    "cellHeightPercentage": 20,
-    "cellWidthPercentageWithFrameAndCols": false,
-    "cellHeightPercentageWithFrameAndRows": false
+    "cellWidthPercentage": 3.58,
+    "cellHeightPercentage": 4.22,
+    "cellWidthPercentageWithFrameAndCols": true,
+    "cellHeightPercentageWithFrameAndRows": true
   },
   "gridItems": [
     {
       "id": "47e61fce-6402-480b-ade4-4d10c815c948",
       "name": "[m-app] Match | event chip",
       "row": 0,
-      "col": 3,
-      "rowSpan": 12,
-      "colSpan": 11,
+      "col": 5,
+      "rowSpan": 13,
+      "colSpan": 14,
       "color": "#002aff"
     },
     {
@@ -30,8 +30,8 @@
       "name": "[m-app] stats",
       "row": 11,
       "col": 0,
-      "rowSpan": 6,
-      "colSpan": 3,
+      "rowSpan": 8,
+      "colSpan": 5,
       "color": "#ff751a"
     },
     {
@@ -40,7 +40,7 @@
       "row": 0,
       "col": 0,
       "rowSpan": 5,
-      "colSpan": 3,
+      "colSpan": 5,
       "color": "#c800ff"
     },
     {
@@ -49,43 +49,43 @@
       "row": 5,
       "col": 0,
       "rowSpan": 6,
-      "colSpan": 3,
+      "colSpan": 5,
       "color": "#eeff00"
     },
     {
       "id": "578b243a-3876-48d8-a431-92ba72f8b534",
       "name": "[m-app] playlist",
-      "row": 12,
-      "col": 3,
-      "rowSpan": 5,
-      "colSpan": 5,
+      "row": 13,
+      "col": 5,
+      "rowSpan": 6,
+      "colSpan": 8,
       "color": "#00ffe1"
     },
     {
       "id": "d5e6feef-7713-4956-a1d2-01e804d63199",
       "name": "[m-app] video",
-      "row": 12,
-      "col": 8,
-      "rowSpan": 5,
-      "colSpan": 9,
+      "row": 13,
+      "col": 13,
+      "rowSpan": 6,
+      "colSpan": 10,
       "color": "#04ff00"
     },
     {
       "id": "1ac9b7ce-21dd-4db2-9a22-a7225bed3ce5",
       "name": "[m-app] matrix",
       "row": 0,
-      "col": 14,
+      "col": 19,
       "rowSpan": 7,
-      "colSpan": 3,
+      "colSpan": 4,
       "color": "#00d5ff"
     },
     {
       "id": "4a7291eb-52c1-4e6e-bda4-5c73bacc89fa",
       "name": "[m-app] bracket",
       "row": 7,
-      "col": 14,
-      "rowSpan": 5,
-      "colSpan": 3,
+      "col": 19,
+      "rowSpan": 6,
+      "colSpan": 4,
       "color": "#ff24a4"
     }
   ]

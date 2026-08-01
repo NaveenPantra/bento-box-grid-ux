@@ -28,3 +28,6 @@ export const INITIAL_GRID_PREVIEW_FORM_STATE: GridPreviewFormState = {
   gridConfigText: INITIAL_GRID_CONFIG_STATE,
   error: null,
 };
+
+export const GRID_PREVIEW_FORM_LOCAL_STORAGE_KEY =
+  "bento_box_grid_preview_form_state";

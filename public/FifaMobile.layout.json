@@ -4,16 +4,16 @@
     "cols": 20,
     "rowGap": 10,
     "colGap": 10,
-    "cellHeight": 35,
+    "cellHeight": 34,
     "cellWidth": 64,
-    "cellHeightAsReference": false,
+    "cellHeightAsReference": true,
     "cellWidthAsReference": true,
     "frameWidth": 400,
-    "frameHeight": 900,
+    "frameHeight": 300,
     "cellWidthPercentage": 16,
-    "cellHeightPercentage": 20,
+    "cellHeightPercentage": 11.33,
     "cellWidthPercentageWithFrameAndCols": false,
-    "cellHeightPercentageWithFrameAndRows": false
+    "cellHeightPercentageWithFrameAndRows": true
   },
   "gridItems": [
     {

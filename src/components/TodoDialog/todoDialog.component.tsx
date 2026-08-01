@@ -15,7 +15,7 @@ const TodoDialog = () => {
 
       <dialog
         id="info-dialog"
-        className="top-1/2 left-1/2 -translate-1/2 p-5 bg-background text-white backdrop:bg-background backdrop:opacity-50 border-2 border-white min-w-2xs max-w-[80%]"
+        className="top-1/2 left-1/2 -translate-1/2 p-5 bg-background text-white backdrop:bg-background backdrop:opacity-50 border-2 border-white min-w-2xs max-w-[50%]"
       >
         <article>
           <h5 className="text-2xl font-semibold mb-4">Grid Designer</h5>
@@ -37,6 +37,11 @@ const TodoDialog = () => {
             <li>Different screen width within grid renderer.</li>
             <li>
               Cell width & height as %&apos;s of screen width/some reference.
+            </li>
+            <li>
+              Showing previews of the pages to avoid confusion - select/build
+              any layout & it will open the preview in a new tab for reference
+              only, not for interaction.
             </li>
           </ul>
 

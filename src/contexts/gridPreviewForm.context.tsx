@@ -5,6 +5,7 @@ import {
   GridPreviewFormActions,
   useGridPreviewFormReducer,
 } from "@bento-box/reducer/gridPreviewForm.reducer";
+import { useGridPreviewFormLocalStorageSync } from "@bento-box/hooks/useGridPreviewFormLocalStorageSync.hook";
 
 export type GridPreviewFormContextType = {
   gridPreviewFormState: GridPreviewFormState;
@@ -25,6 +26,11 @@ export const GridPreviewFormContextProvider = ({
 }) => {
   const [gridPreviewFormState, gridPreviewFormActionDispatcher] =
     useGridPreviewFormReducer();
+
+  useGridPreviewFormLocalStorageSync(
+    gridPreviewFormState,
+    gridPreviewFormActionDispatcher,
+  );
 
   return (
     <GridPreviewFormContext.Provider

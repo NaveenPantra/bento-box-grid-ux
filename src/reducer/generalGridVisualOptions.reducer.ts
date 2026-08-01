@@ -26,8 +26,7 @@ export type SetDeviceAction = {
 };
 
 export type GeneralGridVisualOptionsActions =
-  | ToggleRulerAction
-  | SetDeviceAction;
+  ToggleRulerAction | SetDeviceAction;
 
 const generalGridVisualOptionsReducer = (
   state: GeneralGridVisualOptions = initialGeneralGridVisualOptions,

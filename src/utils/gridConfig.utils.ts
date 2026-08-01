@@ -101,15 +101,13 @@ export const calculateCellDimensions = (
     gridConfig.cellWidthAsReference &&
     gridConfig.cellWidthPercentageWithFrameAndCols
   ) {
-    colWidth = (
+    colWidth =
       (effectiveFrameWidth -
         (gridConfig.colGap || 0) * ((gridConfig.cols || 1) - 1)) /
-        (gridConfig.cols || 1)
-    );
+      (gridConfig.cols || 1);
   } else if (gridConfig.cellWidthAsReference) {
-    colWidth = (
-      (effectiveFrameWidth * (gridConfig.cellWidthPercentage || 0)) / 100
-    );
+    colWidth =
+      (effectiveFrameWidth * (gridConfig.cellWidthPercentage || 0)) / 100;
   } else {
     colWidth = gridConfig.cellWidth || 0;
   }
@@ -118,15 +116,13 @@ export const calculateCellDimensions = (
     gridConfig.cellHeightAsReference &&
     gridConfig.cellHeightPercentageWithFrameAndRows
   ) {
-    rowHeight = (
+    rowHeight =
       (effectiveFrameHeight -
         (gridConfig.rowGap || 0) * ((gridConfig.rows || 1) - 1)) /
-        (gridConfig.rows || 1)
-    );
+      (gridConfig.rows || 1);
   } else if (gridConfig.cellHeightAsReference) {
-    rowHeight = (
-      (effectiveFrameHeight * (gridConfig.cellHeightPercentage || 0)) / 100
-    );
+    rowHeight =
+      (effectiveFrameHeight * (gridConfig.cellHeightPercentage || 0)) / 100;
   } else {
     rowHeight = gridConfig.cellHeight || 0;
   }
