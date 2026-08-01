@@ -3,6 +3,7 @@
 import React from "react";
 
 import { useDebouncedGridStateContexts } from "@bento-box/hooks/useDebouncedGridStateContexts.hook";
+import { GridState } from "@bento-box/types/gridState.types";
 
 export type GridStateDownloaderProps = {
   children?: React.ReactNode;
@@ -17,18 +18,14 @@ export const GridStateDownloader = () => {
 
   const handleCopyToClipboard = React.useCallback(() => {
     // const contentType = "application/json";
-    const data = JSON.stringify(
-      {
-        grid: {
-          gridConfig,
-          gridItems,
-        },
+    const data: GridState = {
+      grid: {
+        gridConfig,
+        gridItems,
       },
-      null,
-      2,
-    );
+    };
     const clipboardData = {
-      "text/plain": data,
+      "text/plain": JSON.stringify(data, null, 2),
     };
     navigator.clipboard.write([new ClipboardItem(clipboardData)]);
   }, [gridItems, gridConfig]);
