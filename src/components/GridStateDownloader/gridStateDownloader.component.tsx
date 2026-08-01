@@ -36,7 +36,7 @@ export const GridStateDownloader = () => {
       title="Copy state to clipboard"
       onClick={handleCopyToClipboard}
     >
-      {/*@ts-expect-error custom element*/}
+      {/* @ts-ignore */}
       <ion-icon name="code-download-outline"></ion-icon>
     </button>
   );

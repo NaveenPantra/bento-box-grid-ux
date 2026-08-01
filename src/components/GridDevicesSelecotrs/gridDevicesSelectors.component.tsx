@@ -41,7 +41,7 @@ const GridDevicesSelectors: React.FC<GridDevicesSelectorsProps> = () => {
         title="Reset to web!!!"
         onClick={() => setDevice(null)}
       >
-        {/*@ts-expect-error custom element*/}
+        {/* @ts-ignore */}
         <ion-icon name="desktop-outline"></ion-icon>
       </button>
 
@@ -50,7 +50,7 @@ const GridDevicesSelectors: React.FC<GridDevicesSelectorsProps> = () => {
         title="Crop with rulers"
         onClick={toggleRuler}
       >
-        {/*@ts-expect-error custom element*/}
+        {/* @ts-ignore */}
         <ion-icon name="crop-outline"></ion-icon>
       </button>
 
@@ -68,7 +68,7 @@ const GridDevicesSelectors: React.FC<GridDevicesSelectorsProps> = () => {
         title="iPhone"
         onClick={() => setDevice(DEVICES_CONFIG.IPHONE)}
       >
-        {/*@ts-expect-error custom element*/}
+        {/* @ts-ignore */}
         <ion-icon name="logo-apple"></ion-icon>
       </button>
 
@@ -77,7 +77,7 @@ const GridDevicesSelectors: React.FC<GridDevicesSelectorsProps> = () => {
         title="Android"
         onClick={() => setDevice(DEVICES_CONFIG.ANDROID)}
       >
-        {/*@ts-expect-error custom element*/}
+        {/* @ts-ignore */}
         <ion-icon name="logo-android"></ion-icon>
       </button>
 
@@ -86,7 +86,7 @@ const GridDevicesSelectors: React.FC<GridDevicesSelectorsProps> = () => {
         title="iPad or tablet view"
         onClick={() => setDevice(DEVICES_CONFIG.TABLET)}
       >
-        {/*@ts-expect-error custom element*/}
+        {/* @ts-ignore */}
         <ion-icon name="tablet-landscape-outline"></ion-icon>
       </button>
     </>

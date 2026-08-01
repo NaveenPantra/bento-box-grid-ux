@@ -56,7 +56,7 @@ const GridRenderStartPointSliders: React.FC<
           id={DOM_IDS.GRID_TRANSLATE_TOP_SLIDER}
           className="frame-translation-slider-button pointer-events-auto relative -left-5 cursor-grab active:cursor-grabbing flex text-3xl"
         >
-          {/* @ts-expect-error custom element */}
+          {/* @ts-ignore */}
           <ion-icon name="caret-forward-outline"></ion-icon>
         </button>
         <div
@@ -73,10 +73,11 @@ const GridRenderStartPointSliders: React.FC<
           id={DOM_IDS.GRID_MAX_HEIGHT_SLIDER}
           className="frame-translation-slider-button pointer-events-auto relative -left-5 cursor-grab active:cursor-grabbing flex text-3xl"
         >
-          {/* @ts-expect-error custom element */}
+          {/* @ts-ignore */}
           <ion-icon
             name="caret-forward-outline"
             className="pointer-events-none"
+            // @ts-ignore
           ></ion-icon>
         </button>
         <div
@@ -93,10 +94,11 @@ const GridRenderStartPointSliders: React.FC<
           id={DOM_IDS.GRID_TRANSLATE_LEFT_SLIDER}
           className="frame-translation-slider-button pointer-events-auto relative -top-5 cursor-grab active:cursor-grabbing flex text-3xl rotate-90"
         >
-          {/* @ts-expect-error custom element */}
+          {/* @ts-ignore */}
           <ion-icon
             name="caret-forward-outline"
             className="pointer-events-none"
+            // @ts-ignore
           ></ion-icon>
         </button>
         <div
@@ -113,10 +115,11 @@ const GridRenderStartPointSliders: React.FC<
           id={DOM_IDS.GRID_MAX_WIDTH_SLIDER}
           className="frame-translation-slider-button pointer-events-auto relative -top-5 cursor-grab active:cursor-grabbing flex text-3xl rotate-90"
         >
-          {/* @ts-expect-error custom element */}
+          {/* @ts-ignore */}
           <ion-icon
             name="caret-forward-outline"
             className="pointer-events-none"
+            // @ts-ignore
           ></ion-icon>
         </button>
         <div
