@@ -2,11 +2,12 @@
 
 import React from "react";
 
+// @ts-expect-error -- Side-effect CSS import is resolved by the bundler
 import "./gridRenderer.styles.css";
 
 import GridItemBox from "@bento-box/components/GridRenderer/GridItem/gridItemBox.component";
 import { useDebouncedGridStateContexts } from "@bento-box/hooks/useDebouncedGridStateContexts.hook";
-import { DOM_IDS } from "@bento-box/constants/dom.constants";
+import { DOM_IDS, Z_INDEXES } from "@bento-box/constants/dom.constants";
 import { GridStateDownloader } from "../GridStateDownloader/gridStateDownloader.component";
 import DeviceFrameRenderer from "../DeviceFrameRenderer/deviceFrameRenderer.component";
 import GridRenderStartPointSliders from "../GridRenderTopAndLeftPointSliders/gridRenderTopPointSlider.component";
@@ -94,10 +95,13 @@ const GridRenderer: React.FC<GridRendererProps> = () => {
                             ? 0
                             : gridConfig.rowGap,
                         backgroundColor: hasError ? "transparent" : "red",
-                        animation: hasError ? "none" : "var(--animate-pulse)",
+                        // animation: hasError ? "none" : "var(--animate-pulse)",
                         // borderColor: inRegion ? "transparent" : "white",
+                        zIndex: hasError
+                          ? "unset"
+                          : Z_INDEXES.ERROR_CELL_OVERLAY,
                       }}
-                      className="border border-white rounded-none flex items-center justify-center box-border"
+                      className="border border-white rounded-none flex items-center justify-center box-border pointer-events-none"
                     >
                       <span className="truncate">
                         {rowIndex} - {colIndex}

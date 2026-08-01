@@ -29,23 +29,26 @@ const TodoDialog = () => {
             <li>You can color code the items to see it on grid.</li>
             <li>Validating for invalid & out of bounds cases.</li>
             <li>
-              Detecting conflicting regions<em>(islands)</em> on 2D grid and
-              highlight them.
+              Detecting conflicting regions on 2D grid and highlight them.
             </li>
             <li>Reizing grid item with in 2D grid.</li>
             <li>Drag & Drop grid item with in 2D grid.</li>
+            <li>Copy state to clipboard.</li>
+            <li>Different screen width within grid renderer.</li>
+            <li>
+              Cell width & height as %&apos;s of screen width/some reference.
+            </li>
           </ul>
 
           <h5 className="text-xl font-semibold mb-1">Todo&apos;s</h5>
           <ol className="list-decimal ml-4 mb-5">
-            <li>Copy state to clipboard.</li>
-            <li>Give different screen width within grid renderer.</li>
             <li>
-              Implement cell width & height as %&apos;s of screen width/some
-              reference.
+              Autoscroll when dragging items near the edge of the grid or when
+              going out of bounds.
             </li>
-            <li>Autoscroll when dragging items near the edge of the grid.</li>
-            <li>Minimize grid properties input elements with fieldset and legend</li>
+            <li>
+              Minimize grid properties input elements with fieldset and legend
+            </li>
           </ol>
         </article>
 

@@ -27,7 +27,6 @@ const GridItemBox: React.FC<GridItemBoxProps> = ({
     const gridItemPositions = getGridItemPositions(gridItem, gridConfig);
     const backgroundColor = getColorWithOpacity(
       gridItem[GridItemFieldNames.Color],
-      hasError ? 100 : 200,
     );
     return { gridItemPositions, backgroundColor };
   }, [gridItem, gridConfig, hasError]);

@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 
 import { useDebouncedGridStateContexts } from "@bento-box/hooks/useDebouncedGridStateContexts.hook";

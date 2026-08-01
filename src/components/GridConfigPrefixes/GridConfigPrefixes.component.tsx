@@ -40,7 +40,7 @@ const GridConfigPrefixes: React.FC<GridConfigPrefixesProps> = () => {
         onChange={handleOnLayoutOptionSelected}
       >
         <option value="" disabled>
-          Select a layout to start
+          Select a layout to start (kitchen sink)
         </option>
         {gridPrefixesOptions.map((option) => (
           <option key={option.value} value={option.value}>
